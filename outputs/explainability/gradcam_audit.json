@@ -1,0 +1,13 @@
+{
+  "n_images": 11739,
+  "map_shape": [
+    11739,
+    7,
+    7
+  ],
+  "nan_count": 0,
+  "all_zero_maps": 6674,
+  "mean_activation": 0.0483,
+  "std_activation": 0.1727,
+  "gate_4_passed": true
+}

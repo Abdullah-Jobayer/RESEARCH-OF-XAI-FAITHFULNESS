@@ -1,0 +1,4 @@
+seed,n_common_active,mean_center_5x5,mean_border_ring,center_to_border_ratio,mean_frac_cells_gt_0.5
+42,7306,0.1237,0.0657,1.3656,0.0883
+100,7306,0.1221,0.0663,1.5686,0.0814
+2026,7306,0.1193,0.0506,1.885,0.079

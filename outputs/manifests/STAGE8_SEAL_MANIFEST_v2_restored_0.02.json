@@ -1,0 +1,227 @@
+{
+  "manifest_version": "v2_restored_0.02",
+  "sealed_at_utc": "2026-11-30T17:06:34.333484+00:00",
+  "correction_record": {
+    "previous_threshold": 0.005,
+    "corrected_threshold": 0.02,
+    "reason": "restoration of the original decision criterion",
+    "date_of_correction": "2026-11-30",
+    "recoverable_previous_manifest": "outputs/manifests/STAGE8_SEAL_MANIFEST_v1_posthoc_0.005.json",
+    "recoverable_previous_report": "outputs/post_hoc/stage5_validation_report_posthoc_0.005.json"
+  },
+  "n_input_artifacts": 17,
+  "n_output_artifacts": 35,
+  "missing_files": [],
+  "input_artifacts": {
+    "configs/training.yaml": {
+      "sha256": "9511bdf9a6397a574925953c59032782b1b8d8349d9b6d8b8495a65d55495f3b",
+      "size_bytes": 448
+    },
+    "src/data/dataset.py": {
+      "sha256": "d564a17f9b21af611ba13aa22003b852c4e93ca6733e5ef6bd8121095d194419",
+      "size_bytes": 1477
+    },
+    "src/models/densenet121.py": {
+      "sha256": "1fcef812a71c5a1602708c0229ab27148099269a84234c1b50d5d2193c237339",
+      "size_bytes": 415
+    },
+    "src/training/train.py": {
+      "sha256": "1b02fe156198d7ccc69519151be037af2a273a33b6847f4b5b9efbfebd1a8a8d",
+      "size_bytes": 5139
+    },
+    "src/training/evaluate.py": {
+      "sha256": "63df87d118596d014727d202427bc3a7804b194fa91aedf81c119f5af8cdf097",
+      "size_bytes": 6366
+    },
+    "src/explainability/gradcam.py": {
+      "sha256": "4ffc20e178391c6bc897c2acad8a11a44059b63b96341adbe9e64dbc6b9af48b",
+      "size_bytes": 6505
+    },
+    "src/faithfulness/deletion.py": {
+      "sha256": "0900b9227ae5d3ebce133917100914caa6e2f93ec51c582baddf4d12ff2616e4",
+      "size_bytes": 12569
+    },
+    "src/faithfulness/validate_faithfulness.py": {
+      "sha256": "b1955261acfd7049cd934ff4fa0f95acbb7d17f86a17de583206c822d87aac12",
+      "size_bytes": 12345
+    },
+    "src/analysis/bootstrap_analysis.py": {
+      "sha256": "0900b9227ae5d3ebce133917100914caa6e2f93ec51c582baddf4d12ff2616e4",
+      "size_bytes": 12569
+    },
+    "src/analysis/demographic_faithfulness_audit.py": {
+      "sha256": "da7c8d5d2e8c99fb8b505dc8c3317a958d5c3added8e3a838cd438d00301d7f2",
+      "size_bytes": 5023
+    },
+    "src/analysis/robustness_sensitivity_analysis.py": {
+      "sha256": "a9ead17face7df08546be51af6b69d1897ca695e1f544a45aafc581bd1fbaf81",
+      "size_bytes": 8039
+    },
+    "src/analysis/stage5_failure_investigation.py": {
+      "sha256": "d03839ba17bd6a9a3ed0e18c5a5b59bcb45449fcc2abe8e83d1462357d6523a2",
+      "size_bytes": 21653
+    },
+    "src/analysis/zero_map_analysis.py": {
+      "sha256": "edcb3fa1c0551ae872161182617c17b09e851aa1b4c32228316e8549196da489",
+      "size_bytes": 16940
+    },
+    "src/analysis/zero_map_regression_sensitivity.py": {
+      "sha256": "ab050eeba7b073e08fc3aa05a5b1c6b64d4b5c4253afa704827deda2eea608c3",
+      "size_bytes": 11058
+    },
+    "src/analysis/stage7_stage9_reconciliation.py": {
+      "sha256": "2b84beef9df5bbbd6e2deebfd5a2d0527a4ed89e299d13b3f82f4e1fc80da9f9",
+      "size_bytes": 14492
+    },
+    "src/analysis/make_publication_figures.py": {
+      "sha256": "142a6f00d679518b7f5ec575bf3c2319a3504916b94c1ca232a5a5630209dfe2",
+      "size_bytes": 4818
+    },
+    "outputs/classification/checkpoints/best_densenet121.pth": {
+      "sha256": "95237bed969d761fda9d26df3d8fde8f72ba0457a66b6c7f3e1a25d1db61450f",
+      "size_bytes": 42551044
+    }
+  },
+  "output_artifacts": {
+    "outputs/classification/validation_metrics.csv": {
+      "sha256": "bf931a8035d416bdb6cd4aa13695fc45ebf572639c83ee893efe685d29ba3da4",
+      "size_bytes": 165
+    },
+    "outputs/classification/test_metrics.csv": {
+      "sha256": "89287e2e37a7e698119463b9664456d4ff9674e1f33bdb10af6e0f96225b71bb",
+      "size_bytes": 167
+    },
+    "outputs/classification/test_predictions.csv": {
+      "sha256": "14f55528a83b0de0c8b6d654f0774db96cce856f60d1337f57f3ec1a157deb3c",
+      "size_bytes": 1759778
+    },
+    "outputs/explainability/gradcam_audit.json": {
+      "sha256": "377cdfa0f1767b00f282bc096daa82778804d90a3210695d775bee82c1a1095b",
+      "size_bytes": 206
+    },
+    "outputs/explainability/test_gradcam_index.csv": {
+      "sha256": "366e5bb072399812dc41738086494abd8df10d44e2a859c34a6c97df91bef83b",
+      "size_bytes": 211312
+    },
+    "outputs/faithfulness/deletion_scores.csv": {
+      "sha256": "dc21881e2cd3d289507d2ce3a934238550f7f13d648fd4eec053a9b113d6c122",
+      "size_bytes": 2984717
+    },
+    "outputs/faithfulness/deletion_summary.json": {
+      "sha256": "343f8f65398cbcee3287c6f499d6acb97cb34702bd7c8d6d49619e1904b6648a",
+      "size_bytes": 284
+    },
+    "outputs/faithfulness/validation_perturbation_scores.csv": {
+      "sha256": "3755f4176c0b0b3d12fd3cd8da336bd5c2347bbdef5ac2b13bcecbb4fe3db24f",
+      "size_bytes": 2624565
+    },
+    "outputs/faithfulness/stage5_validation_report.json": {
+      "sha256": "93c29bd9fe7bd2b59f93ddccef85df826e70af7c2cadd22db0b5cf8a04f5f01d",
+      "size_bytes": 4272
+    },
+    "outputs/faithfulness/stage5_failure_investigation.json": {
+      "sha256": "d0e92021842c499dad3bb6e5ed5aa8ac0be40cb833db354d9fb0e80922bb0cf7",
+      "size_bytes": 6755
+    },
+    "outputs/faithfulness/stage5_failure_investigation_report.md": {
+      "sha256": "d99ce4828b7be433c6e6967e946362cb3d410e2a89b6149b66e56afc9ec6d11c",
+      "size_bytes": 1500
+    },
+    "outputs/faithfulness/perturbation_deletion_curves.csv": {
+      "sha256": "6ed20d0c977f90a3977050a1927d1529f0d47bee43f0588bc65d7d2489d47626",
+      "size_bytes": 896
+    },
+    "outputs/analysis/subgroup_classification_metrics.csv": {
+      "sha256": "4ce5148ef7a89588d191c51e212366b81064a1c1983345d8472659872394fa3e",
+      "size_bytes": 771
+    },
+    "outputs/analysis/subgroup_faithfulness_metrics.csv": {
+      "sha256": "74d22f8983901f9fefb81edae72247f9e7769b580e5968660736910b5064a584",
+      "size_bytes": 1975
+    },
+    "outputs/analysis/bootstrap_group_comparisons.csv": {
+      "sha256": "729ff5ff1f75871a42cba5806031c386aeaf29a37696fd69f98908701d0281f3",
+      "size_bytes": 1099
+    },
+    "outputs/analysis/stage7_demographic_faithfulness_audit.csv": {
+      "sha256": "ac9c804c2ee83b8c07c2ac934693ecff1de9b185d6ec8c14d3df57c1d6b83729",
+      "size_bytes": 2254
+    },
+    "outputs/analysis/stage8_confounder_regression.csv": {
+      "sha256": "9b90e0396b43750c024493f866c13bde00613e40b0d692cf3dda45a2d3c6a10f",
+      "size_bytes": 637
+    },
+    "outputs/analysis/stage8_confounder_stratified.csv": {
+      "sha256": "2667dc04753e3c3e86a7af20e0a1aaeb4dec997c21d977c34b68327539f060ca",
+      "size_bytes": 875
+    },
+    "outputs/analysis/stage9_methodological_sensitivity.csv": {
+      "sha256": "6817f8c2fd0a99b9c272b64dfdb15aa42187e2fad8c7215db1feead8f36cd917",
+      "size_bytes": 1119
+    },
+    "outputs/analysis/zero_map_disparity.csv": {
+      "sha256": "28aa92eac6465d23500a708a828999f2a6af4d79dbab5be97d09b9ca6fc7cf5d",
+      "size_bytes": 1404
+    },
+    "outputs/analysis/zero_map_adjusted_models.csv": {
+      "sha256": "16f356d12a4d634fc0d2cffc488bd6e3d5f39d2c753f4f22635ac248c57b0e19",
+      "size_bytes": 666
+    },
+    "outputs/analysis/zero_map_disparity_report.md": {
+      "sha256": "fdafa543288af0a4de72a058c8db02f349c188ec037abf3cd26fbc03c91c1654",
+      "size_bytes": 2540
+    },
+    "outputs/analysis/zero_map_regression_sensitivity.csv": {
+      "sha256": "bc789fa95381df12af2a6a5a2813ad748d7306d9ac6ae9f94dfbf9445d007e87",
+      "size_bytes": 642
+    },
+    "outputs/analysis/infiltration_prevalence_by_sex.csv": {
+      "sha256": "845a075067c28fa362258bbf301e5b7249e74b9cd54520f3fa857e698ef14810",
+      "size_bytes": 240
+    },
+    "outputs/analysis/zero_map_regression_sensitivity_report.md": {
+      "sha256": "e8f167439fdfc9f7a725a739aeb4cf69b52a5b0c973a5773273994ffae046d47",
+      "size_bytes": 1769
+    },
+    "outputs/analysis/stage7_stage9_reconciliation.csv": {
+      "sha256": "93d75e2cac8870ceb3e35b48a87e30596e1444d4a5adf44ece99b5649e735774",
+      "size_bytes": 717
+    },
+    "outputs/analysis/stage7_stage9_reconciliation_report.md": {
+      "sha256": "8e93930929e0a620e8d80dd964cb85cc5d7f0cb8369ec3f4058f5e0c0dcadfb9",
+      "size_bytes": 3296
+    },
+    "outputs/analysis/multiplicity_results.csv": {
+      "sha256": "4f757ab29b48da79ef27a27bbd195d89cdc660ac6e330f3bed7fd0d3406d4485",
+      "size_bytes": 1572
+    },
+    "outputs/analysis/equivalence_results.csv": {
+      "sha256": "8870e1885b170bbc48b69343e2aacf7c92c09f102d349834c6aecfe96bcb4e4c",
+      "size_bytes": 1656
+    },
+    "outputs/post_hoc/README.md": {
+      "sha256": "7f8566d70017f43e761763a2367fe90b6dc2863df67030408dea3bb02aa4cef1",
+      "size_bytes": 753
+    },
+    "outputs/post_hoc/stage5_validation_report_posthoc_0.005.json": {
+      "sha256": "d4afe2c20e691c1ddd6abe2e5eac682c3e603c4fe22fbae6ce7b49226b2206b0",
+      "size_bytes": 4113
+    },
+    "outputs/post_hoc/STAGE8_SEAL_MANIFEST_posthoc_0.005.json": {
+      "sha256": "6c0935a7e35500e0cc4e6c0c3f9b0abfa3ac55f4fe04809809e333e7e64ecabb",
+      "size_bytes": 4386
+    },
+    "outputs/manifests/STAGE8_SEAL_MANIFEST_v1_posthoc_0.005.json": {
+      "sha256": "6c0935a7e35500e0cc4e6c0c3f9b0abfa3ac55f4fe04809809e333e7e64ecabb",
+      "size_bytes": 4386
+    },
+    "outputs/reports/stage6_decision_memo.md": {
+      "sha256": "15e52cbda828b5201c74853014f21386afbb33d0d4eb3c95cf99a748f8826a5e",
+      "size_bytes": 1953
+    },
+    "outputs/reports/manuscript_draft.md": {
+      "sha256": "8a82605fe6b9801fc2b4e0cbcb0041e4dd0180c4d3fa21ba0b87f61647ccbf01",
+      "size_bytes": 18818
+    }
+  }
+}

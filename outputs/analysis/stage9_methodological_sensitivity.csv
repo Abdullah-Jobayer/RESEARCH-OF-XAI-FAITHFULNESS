@@ -1,0 +1,9 @@
+methodological_choice,F_bar_female,F_bar_male,D_F,ci_95,p_value,null_parity_holds
+Primary: Non-Zero CAM | Mean (0.0) | Image-weighted | Seed 42,0.00513,0.00688,-0.00175,"[-0.00589, 0.00252]",0.426,True
+Alt 1 (Perturbation): Non-Zero CAM | Gaussian Blur | Image-weighted | Seed 42,0.02895,0.03316,-0.00421,"[-0.01214, 0.00389]",0.341,True
+Alt 2 (Unit): Non-Zero CAM | Mean (0.0) | Patient-equal-weighted,0.00049,-0.00139,0.00188,"[-0.00013, 0.00389]",0.07,True
+Alt 3 (Unit + Blur): Non-Zero CAM | Gaussian Blur | Patient-equal-weighted,0.01912,0.01676,0.00235,"[-0.00054, 0.00523]",0.118,True
+"Alt 4 (Multi-Seed): Non-Zero CAM | Mean (0.0) | 3-Seed Avg (42,100,2026)",0.00496,0.0073,-0.00234,"[-0.00652, 0.00209]",0.302,True
+"Alt 5 (Multi-Seed Blur): Non-Zero CAM | Blur | 3-Seed Avg (42,100,2026)",0.02859,0.03366,-0.00507,"[-0.01296, 0.00264]",0.234,True
+"Alt 6 (Zero-Map Neutral Tie): All Test (N=11,739) | Zero-CAM Imputed=0",0.00205,0.00313,-0.00108,"[-0.00312, 0.00099]",0.33,True
+"Alt 7 (Zero-Map Raw Raster): All Test (N=11,739) | Unadjusted",-0.00482,-0.00404,-0.00078,"[-0.00348, 0.00195]",0.591,True

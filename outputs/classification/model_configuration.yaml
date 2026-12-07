@@ -1,0 +1,18 @@
+data:
+  image_size: 224
+  num_workers: 2
+  test_manifest: data/manifests/test_manifest.csv
+  train_manifest: data/manifests/train_manifest.csv
+  val_manifest: data/manifests/validation_manifest.csv
+experiment:
+  seed: 42
+model:
+  architecture: densenet121
+  num_classes: 1
+  pretrained: true
+training:
+  batch_size: 16
+  epochs: 10
+  learning_rate: 0.0001
+  output_dir: outputs/classification
+  weight_decay: 0.0001

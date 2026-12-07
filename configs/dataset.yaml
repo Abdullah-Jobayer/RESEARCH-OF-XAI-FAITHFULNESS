@@ -1,0 +1,13 @@
+dataset:
+  name: "NIH_Chest_Xray"
+  dataset_dir: "D:/NIH_Chest_Xray"
+  metadata_csv: "D:/NIH_Chest_Xray/Data_Entry_2017.csv"
+  target_finding: "Infiltration"
+  primary_demographic: "Patient Gender"
+  secondary_demographic: "Patient Age"
+
+audit:
+  output_dir: "outputs/dataset_audit"
+  test_split_fraction: 0.10
+  min_test_patients_per_sex: 100
+  min_test_positives_per_sex: 20

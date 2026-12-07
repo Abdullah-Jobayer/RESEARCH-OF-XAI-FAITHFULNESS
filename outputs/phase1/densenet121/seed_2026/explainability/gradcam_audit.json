@@ -1,0 +1,14 @@
+{
+  "architecture": "densenet121",
+  "seed": 2026,
+  "n_images": 11739,
+  "map_shape": [
+    11739,
+    7,
+    7
+  ],
+  "nan_count": 0,
+  "all_zero_maps": 3229,
+  "pct_zero_maps": 27.507,
+  "mean_activation": 0.05671
+}

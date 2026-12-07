@@ -1,0 +1,13 @@
+metric,value
+total_images_in_csv,112120
+images_found_locally,112120
+unique_patients,30805
+mean_images_per_patient,3.64
+max_images_per_patient,184
+target_finding,Infiltration
+positive_images,19894
+positive_image_prevalence,0.1774
+positive_patients,8035
+missing_sex_records,0
+missing_age_records,0
+patients_with_inconsistent_sex,0

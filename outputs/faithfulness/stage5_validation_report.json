@@ -1,0 +1,140 @@
+{
+  "scoring_convention": "Delta_F = AUC_random - AUC_gradcam (positive = Grad-CAM more faithful than random)",
+  "sign_convention_verified": true,
+  "explanation_scope": "Grad-CAM only (DenseNet-121 final conv block, 7x7 native grid)",
+  "bootstrap_spec": {
+    "unit": "patient_id",
+    "iterations": 2000,
+    "seed": 42
+  },
+  "practical_threshold": 0.02,
+  "zero_map_audit": {
+    "n_total": 11739,
+    "n_zero_maps": 6674,
+    "pct_zero_maps": 56.85,
+    "zero_rate_by_sex": {
+      "Female": 0.6004,
+      "Male": 0.5457
+    },
+    "sex_chi2_p_value": 0.0
+  },
+  "primary_mean_baseline_all_test": {
+    "n_images": 11739,
+    "n_patients": 3081,
+    "mean": -0.00436,
+    "mean_ci_low": -0.00577,
+    "mean_ci_high": -0.0029,
+    "median_image": -0.00775,
+    "median_patient": -0.00867,
+    "median_patient_ci_low": -0.0091,
+    "median_patient_ci_high": -0.00822,
+    "excludes_zero_positive": false
+  },
+  "primary_mean_baseline_nonzero_cam": {
+    "n_images": 5065,
+    "n_patients": 1083,
+    "mean": 0.0062,
+    "mean_ci_low": 0.00393,
+    "mean_ci_high": 0.00846,
+    "median_image": 0.00135,
+    "median_patient": -0.00115,
+    "median_patient_ci_low": -0.0022,
+    "median_patient_ci_high": -0.00029,
+    "excludes_zero_positive": true
+  },
+  "primary_blur_baseline_nonzero_cam": {
+    "n_images": 5065,
+    "n_patients": 1083,
+    "mean": 0.03153,
+    "mean_ci_low": 0.0271,
+    "mean_ci_high": 0.03618,
+    "median_image": 0.02306,
+    "median_patient": 0.01492,
+    "median_patient_ci_low": 0.01376,
+    "median_patient_ci_high": 0.01611,
+    "excludes_zero_positive": true
+  },
+  "clears_practical_threshold_mean_nz": false,
+  "clears_practical_threshold_blur_nz": true,
+  "primary_mean_baseline_decision": "FAIL",
+  "blur_baseline_decision": "PASS",
+  "overall_stage5_decision": "MIXED (Mean 0.0: FAIL; Gaussian Blur: PASS)",
+  "multi_seed_stability": {
+    "mean_baseline": {
+      "seed_42": {
+        "n_images": 5065,
+        "n_patients": 1083,
+        "mean": 0.00644,
+        "mean_ci_low": 0.00407,
+        "mean_ci_high": 0.00876,
+        "median_image": 0.00112,
+        "median_patient": -0.0016,
+        "median_patient_ci_low": -0.00252,
+        "median_patient_ci_high": -0.00055,
+        "excludes_zero_positive": true
+      },
+      "seed_100": {
+        "n_images": 5065,
+        "n_patients": 1083,
+        "mean": 0.00629,
+        "mean_ci_low": 0.00387,
+        "mean_ci_high": 0.0088,
+        "median_image": 0.00148,
+        "median_patient": -0.00178,
+        "median_patient_ci_low": -0.00264,
+        "median_patient_ci_high": -0.00073,
+        "excludes_zero_positive": true
+      },
+      "seed_2026": {
+        "n_images": 5065,
+        "n_patients": 1083,
+        "mean": 0.00645,
+        "mean_ci_low": 0.00417,
+        "mean_ci_high": 0.00874,
+        "median_image": 0.00135,
+        "median_patient": -0.00155,
+        "median_patient_ci_low": -0.00256,
+        "median_patient_ci_high": -0.00084,
+        "excludes_zero_positive": true
+      }
+    },
+    "blur_baseline": {
+      "seed_42": {
+        "n_images": 5065,
+        "n_patients": 1083,
+        "mean": 0.03153,
+        "mean_ci_low": 0.0271,
+        "mean_ci_high": 0.03618,
+        "median_image": 0.02306,
+        "median_patient": 0.01492,
+        "median_patient_ci_low": 0.01376,
+        "median_patient_ci_high": 0.01611,
+        "excludes_zero_positive": true
+      },
+      "seed_100": {
+        "n_images": 5065,
+        "n_patients": 1083,
+        "mean": 0.03177,
+        "mean_ci_low": 0.02721,
+        "mean_ci_high": 0.03662,
+        "median_image": 0.02301,
+        "median_patient": 0.01466,
+        "median_patient_ci_low": 0.01358,
+        "median_patient_ci_high": 0.01586,
+        "excludes_zero_positive": true
+      },
+      "seed_2026": {
+        "n_images": 5065,
+        "n_patients": 1083,
+        "mean": 0.03178,
+        "mean_ci_low": 0.02739,
+        "mean_ci_high": 0.03627,
+        "median_image": 0.02289,
+        "median_patient": 0.01478,
+        "median_patient_ci_low": 0.01313,
+        "median_patient_ci_high": 0.01643,
+        "excludes_zero_positive": true
+      }
+    }
+  }
+}

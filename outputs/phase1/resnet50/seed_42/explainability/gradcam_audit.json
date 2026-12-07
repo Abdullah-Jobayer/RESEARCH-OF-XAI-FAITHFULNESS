@@ -1,0 +1,14 @@
+{
+  "architecture": "resnet50",
+  "seed": 42,
+  "n_images": 11739,
+  "map_shape": [
+    11739,
+    7,
+    7
+  ],
+  "nan_count": 0,
+  "all_zero_maps": 1070,
+  "pct_zero_maps": 9.115,
+  "mean_activation": 0.05516
+}

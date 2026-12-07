@@ -1,0 +1,11 @@
+stratum,perturbation,n_img_f,n_img_m,D_F,ci_95,p_value
+True_Positive_Label (y=1),mean_0.0,534,983,-0.00225,"[-0.00750, 0.00314]",0.413
+True_Positive_Label (y=1),gaussian_blur,534,983,-0.00359,"[-0.01349, 0.00679]",0.528
+True_Negative_Label (y=0),mean_0.0,1426,2122,-0.00112,"[-0.00504, 0.00267]",0.583
+True_Negative_Label (y=0),gaussian_blur,1426,2122,-0.00368,"[-0.01117, 0.00354]",0.327
+Low_Confidence_Tertile,mean_0.0,787,902,-0.0,"[-0.00165, 0.00174]",0.994
+Low_Confidence_Tertile,gaussian_blur,787,902,0.00198,"[-0.00011, 0.00418]",0.071
+Mid_Confidence_Tertile,mean_0.0,631,1057,0.00236,"[-0.00071, 0.00531]",0.146
+Mid_Confidence_Tertile,gaussian_blur,631,1057,0.00337,"[-0.00068, 0.00721]",0.104
+High_Confidence_Tertile,mean_0.0,542,1146,0.00089,"[-0.00488, 0.00650]",0.739
+High_Confidence_Tertile,gaussian_blur,542,1146,-0.00168,"[-0.01087, 0.00809]",0.776

@@ -1,0 +1,15 @@
+{
+  "architecture": "resnet50",
+  "seed": 42,
+  "best_epoch": 9,
+  "best_val_auroc": 0.7064,
+  "frozen_threshold": 0.206812,
+  "test_auroc": 0.7121,
+  "test_auprc": 0.3593,
+  "test_sensitivity": 0.6125,
+  "test_specificity": 0.6993,
+  "test_brier": 0.1412,
+  "passes_min_auroc_0.65_gate": true,
+  "elapsed_minutes": 80.61,
+  "checkpoint_path": "outputs/phase1/resnet50/seed_42/checkpoints/best_resnet50_seed42.pth"
+}

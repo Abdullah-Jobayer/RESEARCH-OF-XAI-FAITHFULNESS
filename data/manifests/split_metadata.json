@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "target_finding": "Infiltration",
+  "label_rule": "1 if 'Infiltration' in Finding Labels else 0 (negative may contain other findings)",
+  "initial_csv_rows": 112120,
+  "retained_rows": 112120,
+  "split_patient_counts": {
+    "train": 24644,
+    "validation": 3080,
+    "test": 3081
+  },
+  "split_image_counts": {
+    "Train": 89856,
+    "Test": 11739,
+    "Validation": 10525
+  },
+  "patient_overlap_verified_zero": true,
+  "checksums_sha256": {
+    "master_manifest.csv": "33bb731b967335a843fdf6c434670e40df5cc76925311aa3c42aabe7ef7d2583",
+    "train_manifest.csv": "6299a21499c583c8fcf5b6e59a1844702e50cd6b76574b742ac4d5fb946a85db",
+    "validation_manifest.csv": "f37009a686981fdefd9337dcd197c9d934b16c032bb830a49c58d5131b9a99a4",
+    "test_manifest.csv": "8f5d189689174ec6511eed71c7a565882d3d6c23047a7866233964c43ded9255"
+  }
+}

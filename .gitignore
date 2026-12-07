@@ -1,0 +1,35 @@
+﻿# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# PyCharm IDE files
+.idea/
+
+# Heavy Model Weights, Tensors & Archives (tracked via SHA-256 Seal Manifests)
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.npy
+*.npz
+*.h5
+*.zip
+*.tar.gz
+
+# Raw Medical Imaging Data (keep CSV manifests, ignore raw images)
+data/**/*.png
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.dcm
+data/raw/
+data/images/
+
+# OS & Temporary Files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

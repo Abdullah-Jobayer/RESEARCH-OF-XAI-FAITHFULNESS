@@ -1,0 +1,1 @@
+python -c "import torch, torch_directml; dml = torch_directml.device(); print('Device:', torch_directml.device_name(0)); t = torch.tensor([1.0, 2.0], device=dml); print('Tensor sum:', (t + t).sum().item())"

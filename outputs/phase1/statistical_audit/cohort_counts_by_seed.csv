@@ -1,0 +1,13 @@
+seed,cohort,n_images,pct_total,n_patients,n_female_images,n_male_images
+42,double_nonzero,8666,73.82,2345,3565,5101
+42,densenet_only_nonzero,457,3.89,373,198,259
+42,resnet_only_nonzero,2003,17.06,1143,857,1146
+42,both_zero,613,5.22,462,285,328
+100,double_nonzero,8934,76.11,2354,3640,5294
+100,densenet_only_nonzero,1420,12.1,920,704,716
+100,resnet_only_nonzero,979,8.34,648,344,635
+100,both_zero,406,3.46,317,217,189
+2026,double_nonzero,8372,71.32,2305,3510,4862
+2026,densenet_only_nonzero,138,1.18,118,75,63
+2026,resnet_only_nonzero,3005,25.6,1492,1206,1799
+2026,both_zero,224,1.91,193,114,110

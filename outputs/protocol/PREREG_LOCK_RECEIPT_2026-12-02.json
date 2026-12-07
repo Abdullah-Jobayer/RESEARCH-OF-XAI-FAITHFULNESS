@@ -1,0 +1,11 @@
+{
+  "protocol_file": "outputs/protocol/expansion_prereg_v1_2026-12-02.md",
+  "protocol_sha256": "1c0581f1c9a66f4f08302d78f61d7d5873f6d183c2562578a20728589c7d9eb0",
+  "git_commit_hash": "e8e64507964b5cafc29b3c358fba100059c7daed",
+  "git_commit_timestamp": "2026-12-02 09:46:12 +0600",
+  "verified_at_utc": "2026-12-02T03:46:58.056249+00:00",
+  "pre_training_clean_check": {
+    "resnet50_checkpoints_found": 0,
+    "status": "LOCKED_BEFORE_TRAINING"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "n_total": 11739,
+  "n_non_zero_cam": 5065,
+  "all_mean_gradcam_auc": 0.1159,
+  "all_mean_random_auc": 0.1116,
+  "all_mean_faithfulness_gain": -0.0044,
+  "nonzero_mean_gradcam_auc": 0.1383,
+  "nonzero_mean_random_auc": 0.1445,
+  "nonzero_mean_faithfulness_gain": 0.0062
+}

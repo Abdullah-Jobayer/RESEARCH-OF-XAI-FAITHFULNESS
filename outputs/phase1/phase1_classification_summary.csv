@@ -1,0 +1,7 @@
+architecture,seed,best_epoch,best_val_auroc,frozen_threshold,test_auroc,test_auprc,test_sensitivity,test_specificity,test_brier,passes_min_auroc_0.65_gate,elapsed_minutes,checkpoint_path
+densenet121,42,9,0.7163,0.188775,0.7178,0.3607,0.686,0.6405,0.1418,True,416.89,outputs/phase1/densenet121/seed_42/checkpoints/best_densenet121_seed42.pth
+densenet121,100,10,0.7115,0.210031,0.7144,0.3546,0.6882,0.634,0.1425,True,104.48,outputs/phase1/densenet121/seed_100/checkpoints/best_densenet121_seed100.pth
+densenet121,2026,7,0.7101,0.172683,0.714,0.3631,0.6508,0.6722,0.1411,True,105.58,outputs/phase1/densenet121/seed_2026/checkpoints/best_densenet121_seed2026.pth
+resnet50,42,9,0.7064,0.206812,0.7121,0.3593,0.6125,0.6993,0.1412,True,80.61,outputs/phase1/resnet50/seed_42/checkpoints/best_resnet50_seed42.pth
+resnet50,100,7,0.705,0.182125,0.7055,0.3552,0.6744,0.6245,0.1422,True,80.51,outputs/phase1/resnet50/seed_100/checkpoints/best_resnet50_seed100.pth
+resnet50,2026,9,0.7035,0.190402,0.711,0.3574,0.6423,0.6703,0.1418,True,80.56,outputs/phase1/resnet50/seed_2026/checkpoints/best_resnet50_seed2026.pth

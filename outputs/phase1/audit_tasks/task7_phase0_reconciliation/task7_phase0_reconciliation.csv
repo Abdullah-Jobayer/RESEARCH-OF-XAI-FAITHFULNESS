@@ -1,0 +1,4 @@
+configuration,checkpoint_sha256_prefix,test_auroc,test_auprc,test_brier,mean_cam_activation,zero_maps,zero_map_rate_pct
+Phase 0 Reported (Phase 0 ckpt + Phase 0 pipe),95237bed969d761f,0.7116,0.3581,0.1424,0.04833,"6,674 / 11,739",56.85
+Check 2 Bridge (Phase 0 ckpt + Phase 1 pipe),95237bed969d761f,0.7116,0.3581,0.1424,0.04833,"6,674 / 11,739",56.85
+Phase 1 Seed 42 (Phase 1 ckpt + Phase 1 pipe),369a01adfbc0a04d,0.7178,0.3607,0.1418,0.2586,"2,616 / 11,739",22.29

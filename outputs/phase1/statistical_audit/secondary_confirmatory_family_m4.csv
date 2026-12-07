@@ -1,0 +1,5 @@
+hypothesis,description,estimate,ci95,test_stat,p_raw,p_holm_m4
+H2,"Zero-map prevalence diff (DenseNet - ResNet, 3-seed pooled)",0.11279,"[0.10388, 0.12265]","Clustered McNemar chi2=495.88 [unclustered=1970.61] (b=5987, c=2015)",0.0,0.0
+H4,Weighting-unit divergence (D_F_img - D_F_pat on Blur cross-model diff),-0.00309,"[-0.00520, -0.00080]",D_F_img=-0.00118 vs D_F_pat=0.00191,0.007,0.021
+H5a,Conditional sex parity (Female - Male) on Mean (0.0) cross-model diff,0.00072,"[-0.00058, 0.00199]","F=-0.00131, M=-0.00203",0.236,0.472
+H5b,Conditional sex parity (Female - Male) on Blur (sigma=10) cross-model diff,-0.00118,"[-0.00326, 0.00108]","F=0.00084, M=0.00201",0.324,0.472

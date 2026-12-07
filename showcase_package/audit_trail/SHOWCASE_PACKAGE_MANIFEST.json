@@ -1,0 +1,311 @@
+{
+  "protocol_id": "expansion_prereg_v1_2026-12-02",
+  "file_count": 61,
+  "files": [
+    {
+      "path": "showcase_package/audit_trail/both_zero_cohort.md",
+      "bytes": 2572,
+      "sha256": "73e80af63a8b133f008789b453aae8cb983fa6b2a8a1d0d2c24dc1972ca62023"
+    },
+    {
+      "path": "showcase_package/audit_trail/equivalence_rewrite.md",
+      "bytes": 879,
+      "sha256": "a3c99308f80e89e5fb293f4ebfc36487db7ea33541c46ae61e3f2fe46b86ff6c"
+    },
+    {
+      "path": "showcase_package/audit_trail/parity_report.md",
+      "bytes": 2041,
+      "sha256": "ea1cd87606b978ed18889c75698601dfb4d28807608de419f2caf2bbbbdc3758"
+    },
+    {
+      "path": "showcase_package/audit_trail/phase0_vs_phase1_reconciliation.md",
+      "bytes": 2069,
+      "sha256": "89650c0a8445e3e474d869a31a3ed68d8f29b01244a3d62e36ea323db93fc1e7"
+    },
+    {
+      "path": "showcase_package/audit_trail/PHASE1_SEAL_MANIFEST.json",
+      "bytes": 27645,
+      "sha256": "95c3301ed2ed3ea0fcf0cdea46cd1247f218f690d034267596c9438c9eb30193"
+    },
+    {
+      "path": "showcase_package/audit_trail/pooled_inference_audit_report.md",
+      "bytes": 4292,
+      "sha256": "0413c135fd8131ef5f02e5aad21770a3411bf174d6701c2482e770fa7f566167"
+    },
+    {
+      "path": "showcase_package/audit_trail/post_hoc_README.md",
+      "bytes": 753,
+      "sha256": "7f8566d70017f43e761763a2367fe90b6dc2863df67030408dea3bb02aa4cef1"
+    },
+    {
+      "path": "showcase_package/audit_trail/REQUIREMENT1_COMPLETION_SUMMARY.md",
+      "bytes": 2370,
+      "sha256": "67c22682126a19c64994634e566a6a4d1b3277f4676e19079dfbf9973c97fe20"
+    },
+    {
+      "path": "showcase_package/audit_trail/seed100_diagnostic.md",
+      "bytes": 12759,
+      "sha256": "39a8073438b2ebd06d9f4a030c2884c265b79edeff78ec85b22ad8a7c11d2bac"
+    },
+    {
+      "path": "showcase_package/audit_trail/sex_reversal_report.md",
+      "bytes": 4560,
+      "sha256": "8e9f852982c4bc2da008cb412ca65f23f281177d877773b7265523e38877108d"
+    },
+    {
+      "path": "showcase_package/audit_trail/showcase_report_phase0_backup.html",
+      "bytes": 2269912,
+      "sha256": "0041ca1a98e78a13443f57dd28f67666ca3f2dad4fa9135a6ab1d06c894fc650"
+    },
+    {
+      "path": "showcase_package/audit_trail/stage5_validation_report.json",
+      "bytes": 4272,
+      "sha256": "93c29bd9fe7bd2b59f93ddccef85df826e70af7c2cadd22db0b5cf8a04f5f01d"
+    },
+    {
+      "path": "showcase_package/audit_trail/STAGE8_SEAL_MANIFEST.json",
+      "bytes": 9692,
+      "sha256": "0ff6c03ee3bf9b2c1c5fa32f4e3334b66f37042605cc6388fc61c712a87c66cb"
+    },
+    {
+      "path": "showcase_package/audit_trail/threshold_stratified.md",
+      "bytes": 891,
+      "sha256": "d376dc4c28fc04aa013b11039b689061c238172609f5ed2220077359a21bf707"
+    },
+    {
+      "path": "showcase_package/figures/fig0_confusion_matrix.png",
+      "bytes": 32924,
+      "sha256": "6801230c2693479c97c81a349290c05cab5a0ff421ca1ec00841cb6097ffc6a7"
+    },
+    {
+      "path": "showcase_package/figures/fig1_phase1_forest_delta_f.png",
+      "bytes": 187861,
+      "sha256": "f8c21e65512cf24d1395be0cef49957f7bb44c1bc1de735e861c423322c24855"
+    },
+    {
+      "path": "showcase_package/figures/fig1_subgroup_forest_plot.png",
+      "bytes": 172124,
+      "sha256": "475f014ef35a13e1050dab71f6a5b47fc57842b4445a7c6f3929623fdc94e147"
+    },
+    {
+      "path": "showcase_package/figures/fig2_phase1_deletion_curves.png",
+      "bytes": 299600,
+      "sha256": "1126ba0663553c2dfbd6120bd780915e74c529a62fd1d83cb9e62471433a2358"
+    },
+    {
+      "path": "showcase_package/figures/fig2_qualitative_gradcam_grid.png",
+      "bytes": 829779,
+      "sha256": "22a42f997c621ebd1cbb8b9f342db2e1e49cef7d516f52578eb246c16f178046"
+    },
+    {
+      "path": "showcase_package/figures/fig3_phase1_tost_equivalence.png",
+      "bytes": 232063,
+      "sha256": "5fa539fd3773ea2a074d07b2e93d50670d8a635733b1c08ac506fc4489f043f2"
+    },
+    {
+      "path": "showcase_package/figures/fig3_stage5_delta_f_distributions.png",
+      "bytes": 154067,
+      "sha256": "b9aed9d7be24ef4c108cb40c750dff9cb98bcb02583aecdd796a869529028980"
+    },
+    {
+      "path": "showcase_package/figures/fig4_stage5_deletion_curves.png",
+      "bytes": 468415,
+      "sha256": "4c7499ed0d3608960c2f163e0bf43c1ee3e70c6cbcfa4efc3a035f59d14b4599"
+    },
+    {
+      "path": "showcase_package/figures/fig_task2c_gradcam_overlays.png",
+      "bytes": 4829815,
+      "sha256": "9920bc33a7fcb86a8814d2b6bfc0f68299abd109c98c5b5d86a1c13e2e3e090f"
+    },
+    {
+      "path": "showcase_package/figures/fig_task2e_seed100_deletion_curves.png",
+      "bytes": 358511,
+      "sha256": "1c62a8b95b3493221e09e7688297426096dc79200217005a97d02a11ca059533"
+    },
+    {
+      "path": "showcase_package/reports/manuscript_draft.md",
+      "bytes": 18818,
+      "sha256": "8a82605fe6b9801fc2b4e0cbcb0041e4dd0180c4d3fa21ba0b87f61647ccbf01"
+    },
+    {
+      "path": "showcase_package/reports/phase1_manuscript_draft.md",
+      "bytes": 18949,
+      "sha256": "87c6785944cb3e7b1f3d2bdcce6c5894a16e44c28d86b5b59c4526b73bf5581d"
+    },
+    {
+      "path": "showcase_package/reports/stage5_failure_investigation_report.md",
+      "bytes": 1500,
+      "sha256": "d99ce4828b7be433c6e6967e946362cb3d410e2a89b6149b66e56afc9ec6d11c"
+    },
+    {
+      "path": "showcase_package/reports/stage6_decision_memo.md",
+      "bytes": 1953,
+      "sha256": "15e52cbda828b5201c74853014f21386afbb33d0d4eb3c95cf99a748f8826a5e"
+    },
+    {
+      "path": "showcase_package/reports/stage7_stage9_reconciliation_report.md",
+      "bytes": 3296,
+      "sha256": "8e93930929e0a620e8d80dd964cb85cc5d7f0cb8369ec3f4058f5e0c0dcadfb9"
+    },
+    {
+      "path": "showcase_package/reports/zero_map_regression_sensitivity_report.md",
+      "bytes": 1769,
+      "sha256": "e8f167439fdfc9f7a725a739aeb4cf69b52a5b0c973a5773273994ffae046d47"
+    },
+    {
+      "path": "showcase_package/showcase_report.html",
+      "bytes": 2297969,
+      "sha256": "f215aeb19621ee15353e1c4b7812e2a3fb43dcfd8810ad4904ec5036dc1f0951"
+    },
+    {
+      "path": "showcase_package/tables/01_validation_metrics.csv",
+      "bytes": 165,
+      "sha256": "bf931a8035d416bdb6cd4aa13695fc45ebf572639c83ee893efe685d29ba3da4"
+    },
+    {
+      "path": "showcase_package/tables/02_test_metrics.csv",
+      "bytes": 167,
+      "sha256": "89287e2e37a7e698119463b9664456d4ff9674e1f33bdb10af6e0f96225b71bb"
+    },
+    {
+      "path": "showcase_package/tables/03_subgroup_classification_metrics.csv",
+      "bytes": 771,
+      "sha256": "4ce5148ef7a89588d191c51e212366b81064a1c1983345d8472659872394fa3e"
+    },
+    {
+      "path": "showcase_package/tables/04_infiltration_prevalence_by_sex.csv",
+      "bytes": 240,
+      "sha256": "845a075067c28fa362258bbf301e5b7249e74b9cd54520f3fa857e698ef14810"
+    },
+    {
+      "path": "showcase_package/tables/05_perturbation_deletion_curves.csv",
+      "bytes": 896,
+      "sha256": "6ed20d0c977f90a3977050a1927d1529f0d47bee43f0588bc65d7d2489d47626"
+    },
+    {
+      "path": "showcase_package/tables/06_zero_map_disparity.csv",
+      "bytes": 1404,
+      "sha256": "28aa92eac6465d23500a708a828999f2a6af4d79dbab5be97d09b9ca6fc7cf5d"
+    },
+    {
+      "path": "showcase_package/tables/07_zero_map_regression_sensitivity.csv",
+      "bytes": 642,
+      "sha256": "bc789fa95381df12af2a6a5a2813ad748d7306d9ac6ae9f94dfbf9445d007e87"
+    },
+    {
+      "path": "showcase_package/tables/08_stage7_demographic_faithfulness_audit.csv",
+      "bytes": 2254,
+      "sha256": "ac9c804c2ee83b8c07c2ac934693ecff1de9b185d6ec8c14d3df57c1d6b83729"
+    },
+    {
+      "path": "showcase_package/tables/09_stage8_confounder_regression.csv",
+      "bytes": 637,
+      "sha256": "9b90e0396b43750c024493f866c13bde00613e40b0d692cf3dda45a2d3c6a10f"
+    },
+    {
+      "path": "showcase_package/tables/10_stage9_methodological_sensitivity.csv",
+      "bytes": 1119,
+      "sha256": "6817f8c2fd0a99b9c272b64dfdb15aa42187e2fad8c7215db1feead8f36cd917"
+    },
+    {
+      "path": "showcase_package/tables/11_stage7_stage9_reconciliation.csv",
+      "bytes": 717,
+      "sha256": "93d75e2cac8870ceb3e35b48a87e30596e1444d4a5adf44ece99b5649e735774"
+    },
+    {
+      "path": "showcase_package/tables/12_multiplicity_results.csv",
+      "bytes": 1572,
+      "sha256": "4f757ab29b48da79ef27a27bbd195d89cdc660ac6e330f3bed7fd0d3406d4485"
+    },
+    {
+      "path": "showcase_package/tables/13_equivalence_results.csv",
+      "bytes": 1656,
+      "sha256": "8870e1885b170bbc48b69343e2aacf7c92c09f102d349834c6aecfe96bcb4e4c"
+    },
+    {
+      "path": "showcase_package/tables/phase1_cohort_counts_by_seed.csv",
+      "bytes": 608,
+      "sha256": "4c611e257c2c10b17da3958ed776ea0fff2ffd01518b2546423de40be706bbd0"
+    },
+    {
+      "path": "showcase_package/tables/phase1_cross_model_tost_equivalence.csv",
+      "bytes": 2145,
+      "sha256": "658fb3fe634407c8e3bfff7c61cb096d4fca97b132deb268a8f23fdd2dd524e3"
+    },
+    {
+      "path": "showcase_package/tables/phase1_deletion_curves_and_ood_shifts.csv",
+      "bytes": 7043,
+      "sha256": "4d18cc9df63ac37d9d28923e6a3f375a101e35169162f1784bf0af34b10ae7d7"
+    },
+    {
+      "path": "showcase_package/tables/phase1_exploratory_subgroups_and_interactions.csv",
+      "bytes": 1072,
+      "sha256": "888ed5be22ab4a72146b96362a393ec655a4685d2df1145e8d975942549e19d3"
+    },
+    {
+      "path": "showcase_package/tables/phase1_ood_shifts_and_drop30_summary.csv",
+      "bytes": 450,
+      "sha256": "1c6cd1207dd2e8512d27842f301b2a1e78b85224f8b84175f5601a3b413ee817"
+    },
+    {
+      "path": "showcase_package/tables/phase1_p1_p2_p4_tost_cross_check.csv",
+      "bytes": 577,
+      "sha256": "64626e3e400adf24661b7b806f1691bbab34e9f7690ee7d66370a69d565d3d4b"
+    },
+    {
+      "path": "showcase_package/tables/phase1_parity_metrics.csv",
+      "bytes": 523,
+      "sha256": "1660fc133e384e2bf8652ef2e95aef77c83d81af6ea99f79ee2d1be265837665"
+    },
+    {
+      "path": "showcase_package/tables/phase1_primary_confirmatory_family_m12.csv",
+      "bytes": 2143,
+      "sha256": "efe8afcf094c4e442c0dd769710853b3d7faa7e234d9a3ef4981d25518342f4c"
+    },
+    {
+      "path": "showcase_package/tables/phase1_secondary_confirmatory_family_m4.csv",
+      "bytes": 681,
+      "sha256": "e05caabad6d02e86e908c7c5ddad8acff2698b1e2f6a4be516310cc41ab26c09"
+    },
+    {
+      "path": "showcase_package/tables/phase1_task2a_checkpoint_sanity.csv",
+      "bytes": 400,
+      "sha256": "a6d7597b2902243b1cd9e73d848d1435848becc2c980e849ba76dd17b3d970db"
+    },
+    {
+      "path": "showcase_package/tables/phase1_task2e_stepwise_deletion_comparison.csv",
+      "bytes": 1168,
+      "sha256": "75bca7e3c35d83d92e00f2084b2f0e4fe56680cd958691bf755301311e84a4ba"
+    },
+    {
+      "path": "showcase_package/tables/phase1_task3a_prob_by_sex.csv",
+      "bytes": 1040,
+      "sha256": "61d8b30505b2d035b144ef41b11d375ff7279503ffcab63587ed831fc21982c7"
+    },
+    {
+      "path": "showcase_package/tables/phase1_task3b_zero_map_prob_sensitivity.csv",
+      "bytes": 596,
+      "sha256": "e54ee63e2ec3170fdfacd9984089e6783e5e0c5526f36183400f3116dc40cc90"
+    },
+    {
+      "path": "showcase_package/tables/phase1_task4_both_zero_comparison.csv",
+      "bytes": 738,
+      "sha256": "c94fddb03b1fa9c015af66de8e1887e61ed4f9a8e64de450e0303785c1d8ae91"
+    },
+    {
+      "path": "showcase_package/tables/phase1_task7_phase0_reconciliation.csv",
+      "bytes": 468,
+      "sha256": "9795e2a9561a6dfa0f3d6a8de3ba9bc2a52e4cdc44086df241c0e6eb9a96b63e"
+    },
+    {
+      "path": "showcase_package/tables/phase1_task8_pooled_tost_cross_check.csv",
+      "bytes": 577,
+      "sha256": "64626e3e400adf24661b7b806f1691bbab34e9f7690ee7d66370a69d565d3d4b"
+    },
+    {
+      "path": "showcase_package/tables/phase1_zero_map_logistic_regression.csv",
+      "bytes": 1631,
+      "sha256": "9e7b965ff864370a35d85220fb9cb860791e2911bb7db4bfac404e5bd4bf9ff9"
+    }
+  ]
+}

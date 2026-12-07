@@ -1,0 +1,4 @@
+seed,ckpt_sha256_prefix,classifier_bias,weight_l2_norm,weight_mean,weight_std,pct_positive_weights,pct_negative_weights
+42,369a01adfbc0a04d,0.00077,0.4461,-0.00078,0.01392,49.02,50.98
+100,226f7b425c5e70ae,-0.0024,0.4484,-2e-05,0.01401,50.49,49.51
+2026,c7bbefe44a14e463,-0.02781,0.4309,-0.00108,0.01342,53.32,46.68

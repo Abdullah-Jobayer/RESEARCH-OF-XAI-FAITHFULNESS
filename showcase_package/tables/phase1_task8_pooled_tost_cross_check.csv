@@ -1,0 +1,5 @@
+baseline,weighting,saved_mean,indep_mean,abs_diff_mean,saved_ci90,indep_ci90,saved_p_tost,indep_p_tost
+Constant Mean (0.0),[image-weighted],-0.00173,-0.00181,8e-05,"[-0.00231, -0.00115]","[-0.00237, -0.00125]",0.0,0.0
+Constant Mean (0.0),[patient-weighted],-0.00169,-0.00178,9e-05,"[-0.00210, -0.00128]","[-0.00215, -0.00142]",0.0,0.0
+Gaussian Blur (sigma=10),[image-weighted],0.00153,0.00141,0.00012,"[0.00057, 0.00250]","[0.00043, 0.00236]",0.0,0.0
+Gaussian Blur (sigma=10),[patient-weighted],-0.00233,-0.0024,7e-05,"[-0.00286, -0.00179]","[-0.00285, -0.00195]",0.0,0.0

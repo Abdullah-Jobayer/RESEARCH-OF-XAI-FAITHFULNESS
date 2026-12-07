@@ -1,0 +1,15 @@
+{
+  "architecture": "densenet121",
+  "seed": 100,
+  "best_epoch": 10,
+  "best_val_auroc": 0.7115,
+  "frozen_threshold": 0.210031,
+  "test_auroc": 0.7144,
+  "test_auprc": 0.3546,
+  "test_sensitivity": 0.6882,
+  "test_specificity": 0.634,
+  "test_brier": 0.1425,
+  "passes_min_auroc_0.65_gate": true,
+  "elapsed_minutes": 104.48,
+  "checkpoint_path": "outputs/phase1/densenet121/seed_100/checkpoints/best_densenet121_seed100.pth"
+}

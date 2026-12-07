@@ -1,0 +1,11 @@
+family,analysis,n_images,n_patients,estimate,ci95
+Exploratory (H3),Arch x Perturbation Interaction (seed=42),8666,2345,-0.00667,"[-0.00851, -0.00485]"
+Exploratory (H3),Arch x Perturbation Interaction (seed=100),8934,2354,0.01744,"[0.01592, 0.01885]"
+Exploratory (H3),Arch x Perturbation Interaction (seed=2026),8372,2305,-0.00158,"[-0.00278, -0.00035]"
+Exploratory (H3),Arch x Perturbation Interaction (seed=POOLED_3SEEDS),25972,2834,0.00326,"[0.00246, 0.00403]"
+Exploratory (Cohort),DenseNet-Only Non-Zero (Blur) (seed=42),457,373,-0.0027,"[-0.00517, -0.00014]"
+Exploratory (Cohort),ResNet-Only Non-Zero (Blur) (seed=42),2003,1143,0.01093,"[0.01004, 0.01189]"
+Exploratory (Cohort),DenseNet-Only Non-Zero (Blur) (seed=100),1420,920,0.00439,"[0.00300, 0.00581]"
+Exploratory (Cohort),ResNet-Only Non-Zero (Blur) (seed=100),979,648,-0.00658,"[-0.00773, -0.00546]"
+Exploratory (Cohort),DenseNet-Only Non-Zero (Blur) (seed=2026),138,118,0.01197,"[0.00894, 0.01489]"
+Exploratory (Cohort),ResNet-Only Non-Zero (Blur) (seed=2026),3005,1492,0.00385,"[0.00319, 0.00449]"

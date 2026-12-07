@@ -1,0 +1,711 @@
+{
+  "protocol_id": "expansion_prereg_v1_2026-12-02",
+  "file_count": 141,
+  "files": [
+    {
+      "path": "outputs/protocol/expansion_prereg_v1_2026-12-02.md",
+      "bytes": 17193,
+      "sha256": "1c0581f1c9a66f4f08302d78f61d7d5873f6d183c2562578a20728589c7d9eb0"
+    },
+    {
+      "path": "outputs/protocol/PREREG_LOCK_RECEIPT_2026-12-02.json",
+      "bytes": 464,
+      "sha256": "e03a0637058f2489432488c8bac19ae7095ec66cdd7e60bd48ae20128067fbdf"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/REQUIREMENT1_COMPLETION_SUMMARY.md",
+      "bytes": 1727,
+      "sha256": "043480f915eb90d81b35cfe74b2385725e98d3257ab571716939b86b95cd374e"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task1_parity/cpu_reference_artifacts.pt",
+      "bytes": 1226784,
+      "sha256": "f89db8366ef65f7582d263ae458f22ca5c7d3839c78500579e3ad54c381b7f8d"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task1_parity/fixed_positive_input.pt",
+      "bytes": 603549,
+      "sha256": "094511d402e2251200063f80ac7ad506aadc4730de79acbf385ff61645c776bb"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task1_parity/parity_metrics.csv",
+      "bytes": 523,
+      "sha256": "1660fc133e384e2bf8652ef2e95aef77c83d81af6ea99f79ee2d1be265837665"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task1_parity/parity_report.md",
+      "bytes": 2041,
+      "sha256": "ea1cd87606b978ed18889c75698601dfb4d28807608de419f2caf2bbbbdc3758"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task2_seed100/fig_task2c_gradcam_overlays.png",
+      "bytes": 4829815,
+      "sha256": "9920bc33a7fcb86a8814d2b6bfc0f68299abd109c98c5b5d86a1c13e2e3e090f"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task2_seed100/fig_task2e_seed100_deletion_curves.png",
+      "bytes": 358511,
+      "sha256": "1c62a8b95b3493221e09e7688297426096dc79200217005a97d02a11ca059533"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task2_seed100/seed100_diagnostic.md",
+      "bytes": 12759,
+      "sha256": "39a8073438b2ebd06d9f4a030c2884c265b79edeff78ec85b22ad8a7c11d2bac"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task2_seed100/task2a_checkpoint_sanity.csv",
+      "bytes": 400,
+      "sha256": "a6d7597b2902243b1cd9e73d848d1435848becc2c980e849ba76dd17b3d970db"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task2_seed100/task2b_classifier_weights.csv",
+      "bytes": 318,
+      "sha256": "660b8181fc50ea1b8375b0ef77266f3d9f52ada09d89ab64a393d8b5c24311e2"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task2_seed100/task2b_epoch_histories.csv",
+      "bytes": 2585,
+      "sha256": "69f72213e4bb7a8039551fc53ebddcb89c97f6083f243453a95f2b2260a7106e"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task2_seed100/task2c_5positive_cases.csv",
+      "bytes": 525,
+      "sha256": "64271da2721dbeefe3b106da0a22d4bcc5906399dd9e081c421f6c91b33afdac"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task2_seed100/task2c_spatial_metrics.csv",
+      "bytes": 213,
+      "sha256": "6c1dc6cb3d1029772f668dba8667f0e8f504fca22b693e5ffe70076221acc2a1"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task2_seed100/task2e_stepwise_deletion_comparison.csv",
+      "bytes": 1168,
+      "sha256": "75bca7e3c35d83d92e00f2084b2f0e4fe56680cd958691bf755301311e84a4ba"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task3_sex_reversal/sex_reversal_report.md",
+      "bytes": 4560,
+      "sha256": "8e9f852982c4bc2da008cb412ca65f23f281177d877773b7265523e38877108d"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task3_sex_reversal/task3a_prob_by_sex.csv",
+      "bytes": 1040,
+      "sha256": "61d8b30505b2d035b144ef41b11d375ff7279503ffcab63587ed831fc21982c7"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task3_sex_reversal/task3b_zero_map_prob_sensitivity.csv",
+      "bytes": 596,
+      "sha256": "e54ee63e2ec3170fdfacd9984089e6783e5e0c5526f36183400f3116dc40cc90"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task4_both_zero/both_zero_cohort.md",
+      "bytes": 2572,
+      "sha256": "73e80af63a8b133f008789b453aae8cb983fa6b2a8a1d0d2c24dc1972ca62023"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task4_both_zero/task4_both_zero_comparison.csv",
+      "bytes": 738,
+      "sha256": "c94fddb03b1fa9c015af66de8e1887e61ed4f9a8e64de450e0303785c1d8ae91"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task5_equivalence/equivalence_rewrite.md",
+      "bytes": 879,
+      "sha256": "a3c99308f80e89e5fb293f4ebfc36487db7ea33541c46ae61e3f2fe46b86ff6c"
+    },
+    {
+      "path": "outputs/phase1/audit_tasks/task6_threshold/threshold_stratified.md",
+      "bytes": 891,
+      "sha256": "d376dc4c28fc04aa013b11039b689061c238172609f5ed2220077359a21bf707"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/checkpoints/best_densenet121_seed100.pth",
+      "bytes": 28437054,
+      "sha256": "226f7b425c5e70aee2d0f2a86e4b27ffce2df1c27d1f2f349be0453b9bb2dbad"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/explainability/gradcam_audit.json",
+      "bytes": 230,
+      "sha256": "5bbe36a5141364a45028c1cdc61df16bdc011542fa84f3d342bb16c21a673819"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/explainability/test_gradcam_7x7.npy",
+      "bytes": 2300972,
+      "sha256": "dfbccde1a8dff885dcc6bdad0b97795b0d8e09ac94120ffb34db1bddae787709"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/explainability/test_gradcam_index.csv",
+      "bytes": 1425415,
+      "sha256": "8bc9ef361b5625f9463f3aa3ea7b7f8ec1d2c976ff67da63420fccecf8cc83e5"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/faithfulness/deletion_curves_summary.csv",
+      "bytes": 1324,
+      "sha256": "caf92b9f3d785409bb5091588860f817362c2703ba7cb44fd0b68b4e3f9f9650"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/faithfulness/deletion_scores_all_baselines.csv",
+      "bytes": 5581625,
+      "sha256": "0dd0685f96c82266f05167849f5110ec1af497a2f070d31ec40841f373f09e95"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/run_metadata.json",
+      "bytes": 429,
+      "sha256": "ee2fbd7d60450464ae89f5e087439020ef5feb63d667cd3a3543ce41fe3d4ce4"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/test_metrics.csv",
+      "bytes": 143,
+      "sha256": "a2430153c841ecbdc888078c88b6327b0eda5283337d0d07e61a4420e8bbc421"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/test_predictions.csv",
+      "bytes": 1501771,
+      "sha256": "99068c14ba6d3247b2dc5a4aff2a88238f6c68b5f6ae7f71ecc45b435f51471a"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/training_history.csv",
+      "bytes": 836,
+      "sha256": "435765edc11223260ead30ba020704a0fd09b68a98f8037b1a905845d8f34520"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_100/validation_metrics.csv",
+      "bytes": 144,
+      "sha256": "add1772c1433f49364b2fb2ab832c5a3d9e78263a1cb55f7cc2ca195446ba4a1"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/checkpoints/best_densenet121_seed2026.pth",
+      "bytes": 28437787,
+      "sha256": "c7bbefe44a14e46355335a4bb24d32ede43b64565ac10fc8c0b545aa9ca5fccf"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/explainability/gradcam_audit.json",
+      "bytes": 231,
+      "sha256": "c708755a2afedc64d422498041d569b7cbad49b40cc48bc105bcded4794e5912"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/explainability/test_gradcam_7x7.npy",
+      "bytes": 2300972,
+      "sha256": "2319682f25cba8ab305fc9bf984428fdc18c28c6921c1080fb564267ed7bef0a"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/explainability/test_gradcam_index.csv",
+      "bytes": 1425833,
+      "sha256": "1a4e0e1cf1691d2997fa9e64dfffd0cbd5e1c395964bcb15e26eceedb05258f0"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/faithfulness/deletion_curves_summary.csv",
+      "bytes": 1320,
+      "sha256": "ac2467f91f395e036b4bcac53e38bd405679dcba7586d7aeeda0edc4dea5b609"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/faithfulness/deletion_scores_all_baselines.csv",
+      "bytes": 5656263,
+      "sha256": "6b5dfbf816171a788e6ac3b1860e7786a732cc148a6d007ee92bfd920c1e02b5"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/run_metadata.json",
+      "bytes": 431,
+      "sha256": "be7b1e9c504b9a569506d92698e8060c7389bb31adc2c113691fad1e8a64f051"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/test_metrics.csv",
+      "bytes": 143,
+      "sha256": "f337d0871dc7aa36c4abd454a9db51314165277b4320a8a3426f3f204f190190"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/test_predictions.csv",
+      "bytes": 1501778,
+      "sha256": "0dc59aadd581b1a02754d6b661487586417bfb77874636fa3a364487c431dd5f"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/training_history.csv",
+      "bytes": 842,
+      "sha256": "abf1830e1b58ff3d49173433a6c6c72e768ef9eae3cb2f165bac93f0c39d849c"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_2026/validation_metrics.csv",
+      "bytes": 144,
+      "sha256": "e929a9647b59f03437fb32777eab242d7c53c97b48fe6e9091d7d3aae4be0ed1"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/checkpoints/best_densenet121_seed42.pth",
+      "bytes": 28436321,
+      "sha256": "369a01adfbc0a04de8d7f624df4c1f4bbe3b14030a2a1e054658219114af568e"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/explainability/gradcam_audit.json",
+      "bytes": 229,
+      "sha256": "296e46861e30a36c88d4bdf269dee83e4198572a29bbc63b29bf84a011190b81"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/explainability/test_gradcam_7x7.npy",
+      "bytes": 2300972,
+      "sha256": "01b10a4d19f09a8aaabaefd76c795e09f3b92005e1bce5b2bd920d3f4342b9a6"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/explainability/test_gradcam_index.csv",
+      "bytes": 1426059,
+      "sha256": "a7e04cadd646e2486ef5991b5928977945e233a419de852dce0afd651e05bd7b"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/faithfulness/deletion_curves_summary.csv",
+      "bytes": 1301,
+      "sha256": "9fd6cb85fb64c00548c35dbe172d349f43dd38048e690857b4098606258b18bd"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/faithfulness/deletion_scores_all_baselines.csv",
+      "bytes": 5524838,
+      "sha256": "8063b60ed64766b1fd18948037f8a120d96b3c19c1962bf124f819a610f118d4"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/run_metadata.json",
+      "bytes": 425,
+      "sha256": "52e7029dd14e4916b73ed0a039abe9304f5dbde7e2f689e7b0b48b29376f95c9"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/test_metrics.csv",
+      "bytes": 143,
+      "sha256": "fc7f8ea1bd4f6981da5a94a437b46d555688d8cffeb4e58cadd5865012fcf706"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/test_predictions.csv",
+      "bytes": 2053693,
+      "sha256": "7244ec354c119c86c289105b57e33a16f76fd2621499dcd413e0d5d42cb0de5d"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/training_history.csv",
+      "bytes": 843,
+      "sha256": "01199a9e6ea8fa06c01f0f0857207c72527c910f3b3f6fe2b456d73e7fa6555d"
+    },
+    {
+      "path": "outputs/phase1/densenet121/seed_42/validation_metrics.csv",
+      "bytes": 144,
+      "sha256": "5674eeb80d17bde3aebebd00389b47a166dd828a71592a6832333c7e0afb5d0b"
+    },
+    {
+      "path": "outputs/phase1/figures/fig1_phase1_forest_delta_f.png",
+      "bytes": 187861,
+      "sha256": "f8c21e65512cf24d1395be0cef49957f7bb44c1bc1de735e861c423322c24855"
+    },
+    {
+      "path": "outputs/phase1/figures/fig2_phase1_deletion_curves.png",
+      "bytes": 299600,
+      "sha256": "1126ba0663553c2dfbd6120bd780915e74c529a62fd1d83cb9e62471433a2358"
+    },
+    {
+      "path": "outputs/phase1/figures/fig3_phase1_tost_equivalence.png",
+      "bytes": 232063,
+      "sha256": "5fa539fd3773ea2a074d07b2e93d50670d8a635733b1c08ac506fc4489f043f2"
+    },
+    {
+      "path": "outputs/phase1/phase1_classification_summary.csv",
+      "bytes": 1108,
+      "sha256": "e75b4f9535e7af69fbcaa55f6f4ce372c3385613a228eac9b6091be2af3554f1"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/checkpoints/best_resnet50_seed100.pth",
+      "bytes": 94362899,
+      "sha256": "71b9b5ceeaf2f314a069ecbbeee8113fadb0de0377215376e0e8f9e5fadf00de"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/explainability/gradcam_audit.json",
+      "bytes": 227,
+      "sha256": "3b89adfb17040f2b6d3a4f8d12f27ccc5d744babc6f39bb7ccfe8a3140ceb813"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/explainability/test_gradcam_7x7.npy",
+      "bytes": 2300972,
+      "sha256": "1c6ce49d816aeabef58ab1f81140e9480e82ad9ed38858ac12d5155622836321"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/explainability/test_gradcam_index.csv",
+      "bytes": 1424849,
+      "sha256": "c83677c2ff7d8f91f69dd7d31c46ebe8b7049979a09250f69aaffb2365a6a12a"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/faithfulness/deletion_curves_summary.csv",
+      "bytes": 1281,
+      "sha256": "62955f35ffe83d7395b396a4c974c51f1072f7aeacfe97a2824b1388e042c7dc"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/faithfulness/deletion_scores_all_baselines.csv",
+      "bytes": 5602714,
+      "sha256": "54352ed94eac56d9177b1aac8067c846ef0dce603ea3f2057bc6fd04ade8be46"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/run_metadata.json",
+      "bytes": 418,
+      "sha256": "bfa02a717a4bc38541b4b4f634b4ed072b9bce08a4ed52b1456de60a997cf195"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/test_metrics.csv",
+      "bytes": 144,
+      "sha256": "1b0f9bff995abe2ae90c6e89adad5888c906b4682d8d6fb1bb35267aa236af43"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/test_predictions.csv",
+      "bytes": 1501274,
+      "sha256": "43e4b0c6387f42a986d783228a210296cb9809e3d39737cd22287ac72ab9909c"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/training_history.csv",
+      "bytes": 837,
+      "sha256": "a8fb7cf34e59b0bcfddd557c4399d262bce95ab0111a6316566af1b2ab179a24"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_100/validation_metrics.csv",
+      "bytes": 143,
+      "sha256": "65dc4a89919f28a801b04e21013c3af2a15bff94b1cbd3764cc17b1c531e2d91"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/checkpoints/best_resnet50_seed2026.pth",
+      "bytes": 94363289,
+      "sha256": "dffa8ba741ad654758ff46f6e455abb202d5f9b808575e826503a7967f361567"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/explainability/gradcam_audit.json",
+      "bytes": 226,
+      "sha256": "8a8a2779268c0365d61a7f0ab77e6518a2c3cc3b5f7977ea7c51c6f218d22c58"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/explainability/test_gradcam_7x7.npy",
+      "bytes": 2300972,
+      "sha256": "31d5906d264cecb4128de32a88c05b4ff13e89c3966d8f37155a11b2c3ab5bc9"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/explainability/test_gradcam_index.csv",
+      "bytes": 1425172,
+      "sha256": "f81201958d6dfd8fe7a36cca61edd1fb816d77de43ba1e4c428e4040a6f385a7"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/faithfulness/deletion_curves_summary.csv",
+      "bytes": 1304,
+      "sha256": "4fd161e4a23608fb159b49c42e2dcf0aa9679692a1d9f322b1b1c3f7d81e1a75"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/faithfulness/deletion_scores_all_baselines.csv",
+      "bytes": 5661623,
+      "sha256": "f8e233bf5a680571238dbe490c25ecc1259fcae22818526e57634176fca04554"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/run_metadata.json",
+      "bytes": 421,
+      "sha256": "caddf1eaeb44b48ea52ef1a932b2f3e9c0f04a3837f4cf3592dac6f7dc23ef17"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/test_metrics.csv",
+      "bytes": 143,
+      "sha256": "26ff8fc02bf6d07b82418d6df734e528c2c3261947eec0381ecbe41a21693f49"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/test_predictions.csv",
+      "bytes": 1501459,
+      "sha256": "20682b498589a61093033219d4b36178276985e14b92036b672ec68c3111b23b"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/training_history.csv",
+      "bytes": 837,
+      "sha256": "0a2e547d6696f10c168b6ceb4a38e7b002e79dbda980343f396fde5f64c351b9"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_2026/validation_metrics.csv",
+      "bytes": 143,
+      "sha256": "58d156d7cb2da538e47cfc352fc9fed97272f0e61726d9c1488288825f787c84"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/checkpoints/best_resnet50_seed42.pth",
+      "bytes": 94362573,
+      "sha256": "f229fcb86629434ced65876da72aa5505e314fef2db7ba7edbb5b01ddc8672f7"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/explainability/gradcam_audit.json",
+      "bytes": 225,
+      "sha256": "5ae3554e220e54dac60303bd4a91d7b52f26817dcfa7491071b550a61f9ff202"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/explainability/test_gradcam_7x7.npy",
+      "bytes": 2300972,
+      "sha256": "fbb68b8e60b611b330f7320ed9d66be312b77bbc424764cb302171d5bb4c734e"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/explainability/test_gradcam_index.csv",
+      "bytes": 1425614,
+      "sha256": "be85622a2b8305e09c4e4ea3a692e1e467d6d38abfad1cc635e00dd95187a0f4"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/faithfulness/deletion_curves_summary.csv",
+      "bytes": 1281,
+      "sha256": "d3ab96d0024ab574dd116516ffa3e38b9d746baa05be13c76b3fb0a308a334db"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/faithfulness/deletion_scores_all_baselines.csv",
+      "bytes": 5512331,
+      "sha256": "de03f6fc98e34260413da763f33161adfc218d8d43537b6af8375eca48c805e9"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/run_metadata.json",
+      "bytes": 416,
+      "sha256": "3ecf3258dbb01386a6c61872875e4898a08d6bfa2d6815944d32bd56a97ba74e"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/test_metrics.csv",
+      "bytes": 144,
+      "sha256": "f1333ae1dec14ebfdaac12197087852ea3b23930875bea68a9702f5d1e273788"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/test_predictions.csv",
+      "bytes": 1502017,
+      "sha256": "ba364dc2c3585cf53f8fdcf7dc2c455f72cf38a070123c17a0499b8d0a4187d0"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/training_history.csv",
+      "bytes": 838,
+      "sha256": "2b3a30c62f0f7400e27a0fb6a984e0c165662a549df082585a7de020a45d1078"
+    },
+    {
+      "path": "outputs/phase1/resnet50/seed_42/validation_metrics.csv",
+      "bytes": 144,
+      "sha256": "2c84a311d250097ef519d893da3b142d03eb46cc8e5a87e72d7dad5ea198b383"
+    },
+    {
+      "path": "outputs/phase1/statistical_audit/cohort_counts_by_seed.csv",
+      "bytes": 608,
+      "sha256": "4c611e257c2c10b17da3958ed776ea0fff2ffd01518b2546423de40be706bbd0"
+    },
+    {
+      "path": "outputs/phase1/statistical_audit/cross_model_tost_equivalence.csv",
+      "bytes": 2145,
+      "sha256": "658fb3fe634407c8e3bfff7c61cb096d4fca97b132deb268a8f23fdd2dd524e3"
+    },
+    {
+      "path": "outputs/phase1/statistical_audit/deletion_curves_and_ood_shifts.csv",
+      "bytes": 7043,
+      "sha256": "4d18cc9df63ac37d9d28923e6a3f375a101e35169162f1784bf0af34b10ae7d7"
+    },
+    {
+      "path": "outputs/phase1/statistical_audit/exploratory_subgroups_and_interactions.csv",
+      "bytes": 1072,
+      "sha256": "888ed5be22ab4a72146b96362a393ec655a4685d2df1145e8d975942549e19d3"
+    },
+    {
+      "path": "outputs/phase1/statistical_audit/ood_shifts_and_drop30_summary.csv",
+      "bytes": 450,
+      "sha256": "1c6cd1207dd2e8512d27842f301b2a1e78b85224f8b84175f5601a3b413ee817"
+    },
+    {
+      "path": "outputs/phase1/statistical_audit/phase1_confirmatory_audit_summary.json",
+      "bytes": 289,
+      "sha256": "82611a7ae7f2e0c8f1b8396eea0291a4f98372ad931bf2cd0d6028bc7cf62b5b"
+    },
+    {
+      "path": "outputs/phase1/statistical_audit/primary_confirmatory_family_m12.csv",
+      "bytes": 2143,
+      "sha256": "efe8afcf094c4e442c0dd769710853b3d7faa7e234d9a3ef4981d25518342f4c"
+    },
+    {
+      "path": "outputs/phase1/statistical_audit/secondary_confirmatory_family_m4.csv",
+      "bytes": 650,
+      "sha256": "4a958d6456bfcc9c08850a1d21d00fbc2e4ed708bf59dfc59158fbffe491bf9a"
+    },
+    {
+      "path": "outputs/phase1/statistical_audit/zero_map_logistic_regression.csv",
+      "bytes": 1631,
+      "sha256": "9e7b965ff864370a35d85220fb9cb860791e2911bb7db4bfac404e5bd4bf9ff9"
+    },
+    {
+      "path": "src/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/analysis/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/analysis/bootstrap_analysis.py",
+      "bytes": 12569,
+      "sha256": "0900b9227ae5d3ebce133917100914caa6e2f93ec51c582baddf4d12ff2616e4"
+    },
+    {
+      "path": "src/analysis/demographic_faithfulness_audit.py",
+      "bytes": 5023,
+      "sha256": "da7c8d5d2e8c99fb8b505dc8c3317a958d5c3added8e3a838cd438d00301d7f2"
+    },
+    {
+      "path": "src/analysis/make_publication_figures.py",
+      "bytes": 4818,
+      "sha256": "142a6f00d679518b7f5ec575bf3c2319a3504916b94c1ca232a5a5630209dfe2"
+    },
+    {
+      "path": "src/analysis/robustness_sensitivity_analysis.py",
+      "bytes": 8039,
+      "sha256": "a9ead17face7df08546be51af6b69d1897ca695e1f544a45aafc581bd1fbaf81"
+    },
+    {
+      "path": "src/analysis/run_task1_parity.py",
+      "bytes": 9686,
+      "sha256": "3d103e1865b8b7a99c64edd38ce5446e7c54c93c9323bd46f33a0e5cacff0c1f"
+    },
+    {
+      "path": "src/analysis/run_task2_seed100_diagnostic.py",
+      "bytes": 16361,
+      "sha256": "a5baf7e4e8769229d3cdaa894f000a2efe0291f337955623659aa7e709711aba"
+    },
+    {
+      "path": "src/analysis/run_tasks3_4_audit.py",
+      "bytes": 10450,
+      "sha256": "26904d784c9db234dfef8d9480b32dd230b565ee27f5ee80fb48f7c2b0f83df4"
+    },
+    {
+      "path": "src/analysis/stage5_failure_investigation.py",
+      "bytes": 21653,
+      "sha256": "d03839ba17bd6a9a3ed0e18c5a5b59bcb45449fcc2abe8e83d1462357d6523a2"
+    },
+    {
+      "path": "src/analysis/stage7_stage9_reconciliation.py",
+      "bytes": 14492,
+      "sha256": "2b84beef9df5bbbd6e2deebfd5a2d0527a4ed89e299d13b3f82f4e1fc80da9f9"
+    },
+    {
+      "path": "src/analysis/zero_map_analysis.py",
+      "bytes": 16940,
+      "sha256": "edcb3fa1c0551ae872161182617c17b09e851aa1b4c32228316e8549196da489"
+    },
+    {
+      "path": "src/analysis/zero_map_regression_sensitivity.py",
+      "bytes": 11058,
+      "sha256": "ab050eeba7b073e08fc3aa05a5b1c6b64d4b5c4253afa704827deda2eea608c3"
+    },
+    {
+      "path": "src/data/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/data/audit.py",
+      "bytes": 6661,
+      "sha256": "82e5dbb3833defef34dc2c7dcd7446de14ee91777e64dc230daac86374d7f2ef"
+    },
+    {
+      "path": "src/data/dataset.py",
+      "bytes": 1477,
+      "sha256": "d564a17f9b21af611ba13aa22003b852c4e93ca6733e5ef6bd8121095d194419"
+    },
+    {
+      "path": "src/data/split.py",
+      "bytes": 5926,
+      "sha256": "50f61c92ecfb7718a6f2cd6e4ba57f198803578626ca4adeed00ecaf2a07a5bb"
+    },
+    {
+      "path": "src/explainability/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/explainability/gradcam.py",
+      "bytes": 6505,
+      "sha256": "4ffc20e178391c6bc897c2acad8a11a44059b63b96341adbe9e64dbc6b9af48b"
+    },
+    {
+      "path": "src/faithfulness/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/faithfulness/deletion.py",
+      "bytes": 12569,
+      "sha256": "0900b9227ae5d3ebce133917100914caa6e2f93ec51c582baddf4d12ff2616e4"
+    },
+    {
+      "path": "src/faithfulness/run_phase1_pipeline.py",
+      "bytes": 38976,
+      "sha256": "082d6a31967c824e10852e3a9c12aae9ef5ff6ebd1d73cee19ac4a7b8f065c7a"
+    },
+    {
+      "path": "src/faithfulness/run_stage_b_fast.py",
+      "bytes": 9756,
+      "sha256": "7fb25748f2f475ca00b75a2419c2aee26faac7adb3efe97c24a5e707cada0d0d"
+    },
+    {
+      "path": "src/faithfulness/validate_faithfulness.py",
+      "bytes": 12345,
+      "sha256": "b1955261acfd7049cd934ff4fa0f95acbb7d17f86a17de583206c822d87aac12"
+    },
+    {
+      "path": "src/models/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/models/densenet121.py",
+      "bytes": 415,
+      "sha256": "1fcef812a71c5a1602708c0229ab27148099269a84234c1b50d5d2193c237339"
+    },
+    {
+      "path": "src/models/resnet50.py",
+      "bytes": 380,
+      "sha256": "ab2b6e281d2d0260cea4c0c79220fa2dea86bd8b513a8518ac0beea3ae9b2c18"
+    },
+    {
+      "path": "src/training/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/training/evaluate.py",
+      "bytes": 6366,
+      "sha256": "63df87d118596d014727d202427bc3a7804b194fa91aedf81c119f5af8cdf097"
+    },
+    {
+      "path": "src/training/train.py",
+      "bytes": 5139,
+      "sha256": "1b02fe156198d7ccc69519151be037af2a273a33b6847f4b5b9efbfebd1a8a8d"
+    },
+    {
+      "path": "src/training/train_phase1.py",
+      "bytes": 11993,
+      "sha256": "421097bf683361acc2dcc46398c93a3686a1fa43e24ac7b2862ab856beed3ff1"
+    },
+    {
+      "path": "src/utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/utils/seal_artifacts.py",
+      "bytes": 4990,
+      "sha256": "ba99b6394db961362f1926b9956f1b5d24de57c687688ba53cbf70529a2ab10e"
+    },
+    {
+      "path": "configs/dataset.yaml",
+      "bytes": 388,
+      "sha256": "1c06d5447d13c2e53a4311eef6a266ca235b34933e615e905a661e69c43aadbe"
+    },
+    {
+      "path": "configs/training.yaml",
+      "bytes": 448,
+      "sha256": "9511bdf9a6397a574925953c59032782b1b8d8349d9b6d8b8495a65d55495f3b"
+    },
+    {
+      "path": "data/manifests/master_manifest.csv",
+      "bytes": 12081226,
+      "sha256": "33bb731b967335a843fdf6c434670e40df5cc76925311aa3c42aabe7ef7d2583"
+    },
+    {
+      "path": "data/manifests/test_manifest.csv",
+      "bytes": 1250195,
+      "sha256": "8f5d189689174ec6511eed71c7a565882d3d6c23047a7866233964c43ded9255"
+    },
+    {
+      "path": "data/manifests/train_manifest.csv",
+      "bytes": 9650626,
+      "sha256": "6299a21499c583c8fcf5b6e59a1844702e50cd6b76574b742ac4d5fb946a85db"
+    },
+    {
+      "path": "data/manifests/validation_manifest.csv",
+      "bytes": 1180539,
+      "sha256": "f37009a686981fdefd9337dcd197c9d934b16c032bb830a49c58d5131b9a99a4"
+    }
+  ]
+}

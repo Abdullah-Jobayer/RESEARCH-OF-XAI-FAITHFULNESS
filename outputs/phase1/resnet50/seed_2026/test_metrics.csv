@@ -1,0 +1,2 @@
+threshold,auroc,auprc,sensitivity,specificity,precision,brier,tn,fp,fn,tp
+0.190402,0.711,0.3574,0.6423,0.6703,0.3154,0.1418,6364,3130,803,1442

@@ -1,0 +1,489 @@
+0321: 
+0322:                         if ds == 42 and nz_mask.any():
+0323:                             sum_mean_rand += m_r_probs[nz_mask].sum(axis=0)
+0324:                             sum_blur_rand += b_r_probs[nz_mask].sum(axis=0)
+0325: 
+0326:             full_out = base_df.copy()
+0327:             for col_name, vals in rec.items():
+0328:                 col_arr = np.full(n_test, np.nan, dtype=np.float64)
+0329:                 col_arr[union_active] = np.array(vals, dtype=np.float64)
+0330:                 full_out[col_name] = col_arr
+0331: 
+0332:             for ds in DEL_SEEDS:
+0333:                 full_out[f"mean_delta_f_s{ds}"] = full_out[f"mean_rand_auc_s{ds}"] - full_out["mean_cam_auc"]
+0334:                 full_out[f"blur_delta_f_s{ds}"] = full_out[f"blur_rand_auc_s{ds}"] - full_out["blur_cam_auc"]
+0335: 
+0336:             full_out.to_csv(out_csv, index=False)
+0337: 
+0338:             curve_df = pd.DataFrame({
+0339:                 "architecture": arch,
+0340:                 "seed": seed,
+0341:                 "deletion_fraction": FRACTIONS,
+0342:                 "n_nonzero_images": nz_weight_total,
+0343:                 "mean_baseline_gradcam_prob": sum_mean_cam / max(nz_weight_total, 1),
+0344:                 "mean_baseline_random_prob_s42": sum_mean_rand / max(nz_weight_total, 1),
+0345:                 "blur_baseline_gradcam_prob": sum_blur_cam / max(nz_weight_total, 1),
+0346:                 "blur_baseline_random_prob_s42": sum_blur_rand / max(nz_weight_total, 1),
+0347:             })
+0348:             curve_df.to_csv(curve_csv, index=False)
+0349:             print(f"[SAVED] {out_csv.as_posix()}", flush=True)
+0350:             del model
+0351:             gc.collect()
+0352: 
+0353: 
+0354: def patient_boot_metric(df: pd.DataFrame, val_col: str, weighting: str = "image", n_boot: int = 2000, seed: int = 42) -> dict:
+0355:     sub = df[["patient_id", val_col]].dropna().copy()
+0356:     vals = sub[val_col].to_numpy(dtype=np.float64)
+0357:     _, inv = np.unique(sub["patient_id"].to_numpy(), return_inverse=True)
+0358:     n_p = int(inv.max()) + 1
+0359: 
+0360:     p_sum = np.bincount(inv, weights=vals, minlength=n_p)
+0361:     p_cnt = np.bincount(inv, minlength=n_p).astype(np.float64)
+0362:     p_means = p_sum / np.maximum(p_cnt, 1.0)
+0363: 
+0364:     rng = np.random.default_rng(seed)
+0365:     idx = rng.integers(0, n_p, size=(n_boot, n_p))
+0366: 
+0367:     if weighting == "image":
+0368:         point = float(vals.mean())
+0369:         boot_est = p_sum[idx].sum(axis=1) / p_cnt[idx].sum(axis=1)
+0370:     else:
+0371:         point = float(p_means.mean())
+0372:         boot_est = p_means[idx].mean(axis=1)
+0373: 
+0374:     ci95_lo, ci95_hi = np.percentile(boot_est, [2.5, 97.5])
+0375:     ci90_lo, ci90_hi = np.percentile(boot_est, [5.0, 95.0])
+0376:     return {
+0377:         "n_images": int(len(sub)),
+0378:         "n_patients": int(n_p),
+0379:         "point": point,
+0380:         "median_image": float(np.median(vals)),
+0381:         "median_patient": float(np.median(p_means)),
+0382:         "ci95_low": float(ci95_lo),
+0383:         "ci95_high": float(ci95_hi),
+0384:         "ci90_low": float(ci90_lo),
+0385:         "ci90_high": float(ci90_hi),
+0386:         "boot_dist": boot_est,
+0387:     }
+0388: 
+0389: 
+0390: def patient_sex_diff_boot(df: pd.DataFrame, val_col: str, weighting: str = "image", n_boot: int = 2000, seed: int = 42) -> dict:
+0391:     sub = df[["patient_id", "sex", val_col]].dropna().copy()
+0392:     sub["sex"] = sub["sex"].astype(str).str.strip()
+0393:     vals = sub[val_col].to_numpy(dtype=np.float64)
+0394:     is_f = (sub["sex"].to_numpy() == "Female").astype(np.float64)
+0395:     is_m = (sub["sex"].to_numpy() == "Male").astype(np.float64)
+0396: 
+0397:     _, inv = np.unique(sub["patient_id"].to_numpy(), return_inverse=True)
+0398:     n_p = int(inv.max()) + 1
+0399: 
+0400:     f_sum = np.bincount(inv, weights=vals * is_f, minlength=n_p)
+0401:     f_cnt = np.bincount(inv, weights=is_f, minlength=n_p)
+0402:     m_sum = np.bincount(inv, weights=vals * is_m, minlength=n_p)
+0403:     m_cnt = np.bincount(inv, weights=is_m, minlength=n_p)
+0404: 
+0405:     rng = np.random.default_rng(seed)
+0406:     idx = rng.integers(0, n_p, size=(n_boot, n_p))
+0407: 
+0408:     if weighting == "image":
+0409:         f_bar = float(f_sum.sum() / max(f_cnt.sum(), 1.0))
+0410:         m_bar = float(m_sum.sum() / max(m_cnt.sum(), 1.0))
+0411:         b_f = f_sum[idx].sum(axis=1) / np.maximum(f_cnt[idx].sum(axis=1), 1.0)
+0412:         b_m = m_sum[idx].sum(axis=1) / np.maximum(m_cnt[idx].sum(axis=1), 1.0)
+0413:     else:
+0414:         f_p = f_cnt > 0
+0415:         m_p = m_cnt > 0
+0416:         f_p_mean = np.where(f_p, f_sum / np.maximum(f_cnt, 1.0), 0.0)
+0417:         m_p_mean = np.where(m_p, m_sum / np.maximum(m_cnt, 1.0), 0.0)
+0418:         f_bar = float(f_p_mean[f_p].mean())
+0419:         m_bar = float(m_p_mean[m_p].mean())
+0420:         b_f = f_p_mean[idx].sum(axis=1) / np.maximum(f_p[idx].sum(axis=1), 1.0)
+0421:         b_m = m_p_mean[idx].sum(axis=1) / np.maximum(m_p[idx].sum(axis=1), 1.0)
+0422: 
+0423:     diff = f_bar - m_bar
+0424:     b_diff = b_f - b_m
+0425:     ci_lo, ci_hi = np.percentile(b_diff, [2.5, 97.5])
+0426:     p_val = float(min(1.0, 2.0 * min(np.mean(b_diff <= 0.0), np.mean(b_diff >= 0.0))))
+0427:     return {
+0428:         "F_bar_female": f_bar,
+0429:         "F_bar_male": m_bar,
+0430:         "D_F": diff,
+0431:         "ci95_low": float(ci_lo),
+0432:         "ci95_high": float(ci_hi),
+0433:         "p_value": p_val,
+0434:         "boot_dist": b_diff,
+0435:     }
+0436: 
+0437: 
+0438: def holm_bonferroni(p_values: list[float]) -> list[float]:
+0439:     m = len(p_values)
+0440:     order = np.argsort(p_values)
+0441:     adj = np.empty(m, dtype=np.float64)
+0442:     running_max = 0.0
+0443:     for rank, idx in enumerate(order):
+0444:         val = (m - rank) * p_values[idx]
+0445:         running_max = max(running_max, val)
+0446:         adj[idx] = min(1.0, running_max)
+0447:     return [float(x) for x in adj]
+0448: 
+0449: 
+0450: def cluster_robust_logit(df: pd.DataFrame, y_col: str, x_cols: list[str], cluster_col: str = "patient_id") -> dict:
+0451:     sub = df[[y_col, cluster_col] + x_cols].dropna().copy()
+0452:     y = sub[y_col].to_numpy(dtype=np.float64)
+0453:     X = np.column_stack([np.ones(len(sub)), sub[x_cols].to_numpy(dtype=np.float64)])
+0454:     col_names = ["intercept"] + x_cols
+0455:     n, k = X.shape
+0456: 
+0457:     beta = np.zeros(k, dtype=np.float64)
+0458:     for _ in range(30):
+0459:         eta = np.clip(X @ beta, -30.0, 30.0)
+0460:         p = 1.0 / (1.0 + np.exp(-eta))
+0461:         w = np.maximum(p * (1.0 - p), 1e-9)
+0462:         XtWX = X.T @ (w[:, None] * X)
+0463:         grad = X.T @ (y - p)
+0464:         step = np.linalg.pinv(XtWX) @ grad
+0465:         beta += step
+0466:         if np.max(np.abs(step)) < 1e-8:
+0467:             break
+0468: 
+0469:     eta = np.clip(X @ beta, -30.0, 30.0)
+0470:     p = 1.0 / (1.0 + np.exp(-eta))
+0471:     w = np.maximum(p * (1.0 - p), 1e-9)
+0472:     bread = np.linalg.pinv(X.T @ (w[:, None] * X))
+0473:     resid = y - p
+0474: 
+0475:     _, inv = np.unique(sub[cluster_col].to_numpy(), return_inverse=True)
+0476:     g = int(inv.max()) + 1
+0477:     U = np.zeros((g, k), dtype=np.float64)
+0478:     for j in range(k):
+0479:         U[:, j] = np.bincount(inv, weights=X[:, j] * resid, minlength=g)
+0480:     meat = U.T @ U
+0481:     dfc = (g / (g - 1)) * ((n - 1) / (n - k))
+0482:     cov = dfc * (bread @ meat @ bread)
+0483:     se = np.sqrt(np.diag(cov))
+0484: 
+0485:     idx = col_names.index("is_female")
+0486:     est = float(beta[idx])
+0487:     err = float(se[idx])
+0488:     z = est / err if err > 0 else 0.0
+0489:     p_val = float(2.0 * norm.sf(abs(z)))
+0490:     return {
+0491:         "n_images": int(n),
+0492:         "n_patients": int(g),
+0493:         "log_odds_female": round(est, 5),
+0494:         "odds_ratio_female": round(float(np.exp(est)), 4),
+0495:         "or_ci95_low": round(float(np.exp(est - 1.96 * err)), 4),
+0496:         "or_ci95_high": round(float(np.exp(est + 1.96 * err)), 4),
+0497:         "p_value": round(p_val, 5),
+0498:     }
+0499: 
+0500: 
+0501: def stage_c_statistical_audit() -> None:
+0502:     print("\n================ STAGE C: PRE-REGISTERED STATISTICAL AUDIT ================", flush=True)
+0503:     audit_dir = PROJECT_ROOT / "outputs" / "phase1" / "statistical_audit"
+0504:     audit_dir.mkdir(parents=True, exist_ok=True)
+0505: 
+0506:     dfs = {}
+0507:     for arch in ARCHS:
+0508:         for seed in SEEDS:
+0509:             dfs[(arch, seed)] = pd.read_csv(PROJECT_ROOT / f"outputs/phase1/{arch}/seed_{seed}/faithfulness/deletion_scores_all_baselines.csv")
+0510: 
+0511:     cohort_rows = []
+0512:     paired_dfs = {}
+0513:     for seed in SEEDS:
+0514:         dn = dfs[("densenet121", seed)].copy()
+0515:         rn = dfs[("resnet50", seed)].copy()
+0516:         merged = dn.merge(
+0517:             rn[["image_id", "prob", "pred", "is_zero_map", "mean_cam_auc", "blur_cam_auc", "mean_delta_f_s42", "mean_delta_f_s100", "mean_delta_f_s2026", "blur_delta_f_s42", "blur_delta_f_s100", "blur_delta_f_s2026", "ood_shift_mean", "ood_shift_blur"]],
+0518:             on="image_id",
+0519:             suffixes=("_dn", "_rn"),
+0520:         )
+0521:         paired_dfs[seed] = merged
+0522: 
+0523:         cohorts = {
+0524:             "double_nonzero": (merged["is_zero_map_dn"] == 0) & (merged["is_zero_map_rn"] == 0),
+0525:             "densenet_only_nonzero": (merged["is_zero_map_dn"] == 0) & (merged["is_zero_map_rn"] == 1),
+0526:             "resnet_only_nonzero": (merged["is_zero_map_dn"] == 1) & (merged["is_zero_map_rn"] == 0),
+0527:             "both_zero": (merged["is_zero_map_dn"] == 1) & (merged["is_zero_map_rn"] == 1),
+0528:         }
+0529:         for cname, mask in cohorts.items():
+0530:             sub = merged[mask]
+0531:             cohort_rows.append({
+0532:                 "seed": seed,
+0533:                 "cohort": cname,
+0534:                 "n_images": int(len(sub)),
+0535:                 "pct_total": round(100.0 * len(sub) / len(merged), 2),
+0536:                 "n_patients": int(sub["patient_id"].nunique()),
+0537:                 "n_female_images": int((sub["sex"] == "Female").sum()),
+0538:                 "n_male_images": int((sub["sex"] == "Male").sum()),
+0539:             })
+0540:     cohort_df = pd.DataFrame(cohort_rows)
+0541:     cohort_df.to_csv(audit_dir / "cohort_counts_by_seed.csv", index=False)
+0542: 
+0543:     prim_rows = []
+0544:     raw_p_prim = []
+0545:     for arch in ARCHS:
+0546:         hyp = "H0" if arch == "densenet121" else "H1"
+0547:         for seed in SEEDS:
+0548:             nz_df = dfs[(arch, seed)][dfs[(arch, seed)]["is_zero_map"] == 0]
+0549:             for baseline, col, criterion in [
+0550:                 ("Constant Mean (0.0)", "mean_delta_f_s42", "Fails Delta_F >= 0.020"),
+0551:                 ("Gaussian Blur (sigma=10)", "blur_delta_f_s42", "Passes Delta_F >= 0.020 (CI_low > 0)"),
+0552:             ]:
+0553:                 img_res = patient_boot_metric(nz_df, col, weighting="image", n_boot=2000, seed=42)
+0554:                 pat_res = patient_boot_metric(nz_df, col, weighting="patient", n_boot=2000, seed=42)
+0555:                 if "Mean" in baseline:
+0556:                     p_raw = float(np.mean(img_res["boot_dist"] >= 0.020))
+0557:                     passes_thresh = bool(img_res["point"] >= 0.020 and img_res["ci95_low"] > 0.0)
+0558:                     criterion_met = bool(img_res["point"] < 0.020)
+0559:                 else:
+0560:                     p_raw = float(np.mean(img_res["boot_dist"] < 0.020))
+0561:                     passes_thresh = bool(img_res["point"] >= 0.020 and img_res["ci95_low"] > 0.0)
+0562:                     criterion_met = passes_thresh
+0563: 
+0564:                 raw_p_prim.append(p_raw)
+0565:                 prim_rows.append({
+0566:                     "hypothesis": hyp,
+0567:                     "architecture": arch,
+0568:                     "seed": seed,
+0569:                     "baseline": baseline,
+0570:                     "criterion": criterion,
+0571:                     "n_images": img_res["n_images"],
+0572:                     "n_patients": img_res["n_patients"],
+0573:                     "delta_f_image_weighted": round(img_res["point"], 5),
+0574:                     "ci95_image_weighted": f"[{img_res['ci95_low']:.5f}, {img_res['ci95_high']:.5f}]",
+0575:                     "delta_f_patient_weighted": round(pat_res["point"], 5),
+0576:                     "ci95_patient_weighted": f"[{pat_res['ci95_low']:.5f}, {pat_res['ci95_high']:.5f}]",
+0577:                     "clears_0.020_gate": passes_thresh,
+0578:                     "criterion_satisfied": criterion_met,
+0579:                     "p_raw": round(p_raw, 5),
+0580:                 })
+0581: 
+0582:     adj_p_prim = holm_bonferroni(raw_p_prim)
+0583:     for row, ap in zip(prim_rows, adj_p_prim):
+0584:         row["p_holm_m12"] = round(ap, 5)
+0585:     prim_df = pd.DataFrame(prim_rows)
+0586:     prim_df.to_csv(audit_dir / "primary_confirmatory_family_m12.csv", index=False)
+0587: 
+0588:     rep_status = {}
+0589:     for arch in ARCHS:
+0590:         sub = prim_df[prim_df["architecture"] == arch]
+0591:         n_rep = 0
+0592:         for s in SEEDS:
+0593:             m_ok = bool(sub[(sub["seed"] == s) & (sub["baseline"].str.contains("Mean"))]["criterion_satisfied"].iloc[0])
+0594:             b_ok = bool(sub[(sub["seed"] == s) & (sub["baseline"].str.contains("Blur"))]["criterion_satisfied"].iloc[0])
+0595:             if m_ok and b_ok:
+0596:                 n_rep += 1
+0597:         rep_status[arch] = "Replicated (3/3)" if n_rep == 3 else ("Partially Replicated (2/3)" if n_rep == 2 else f"Not Replicated ({n_rep}/3)")
+0598: 
+0599:     tost_rows = []
+0600:     for seed in SEEDS + ["POOLED_3SEEDS"]:
+0601:         if seed == "POOLED_3SEEDS":
+0602:             dnz_list = []
+0603:             for s in SEEDS:
+0604:                 m = paired_dfs[s]
+0605:                 dnz = m[(m["is_zero_map_dn"] == 0) & (m["is_zero_map_rn"] == 0)].copy()
+0606:                 dnz["d_mean"] = dnz["mean_delta_f_s42_dn"] - dnz["mean_delta_f_s42_rn"]
+0607:                 dnz["d_blur"] = dnz["blur_delta_f_s42_dn"] - dnz["blur_delta_f_s42_rn"]
+0608:                 dnz_list.append(dnz[["patient_id", "d_mean", "d_blur"]])
+0609:             dnz = pd.concat(dnz_list, ignore_index=True)
+0610:         else:
+0611:             m = paired_dfs[seed]
+0612:             dnz = m[(m["is_zero_map_dn"] == 0) & (m["is_zero_map_rn"] == 0)].copy()
+0613:             dnz["d_mean"] = dnz["mean_delta_f_s42_dn"] - dnz["mean_delta_f_s42_rn"]
+0614:             dnz["d_blur"] = dnz["blur_delta_f_s42_dn"] - dnz["blur_delta_f_s42_rn"]
+0615: 
+0616:         for baseline, col in [("Constant Mean (0.0)", "d_mean"), ("Gaussian Blur (sigma=10)", "d_blur")]:
+0617:             for w in ["image", "patient"]:
+0618:                 res = patient_boot_metric(dnz, col, weighting=w, n_boot=2000, seed=42)
+0619:                 b_dist = res["boot_dist"]
+0620:                 p_low = float(np.mean(b_dist <= -0.010))
+0621:                 p_high = float(np.mean(b_dist >= 0.010))
+0622:                 p_tost = max(p_low, p_high)
+0623:                 equiv = bool((res["ci90_low"] > -0.010) and (res["ci90_high"] < 0.010) and (p_tost < 0.05))
+0624:                 tost_rows.append({
+0625:                     "seed": seed,
+0626:                     "baseline": baseline,
+0627:                     "weighting": f"[{w}-weighted]",
+0628:                     "n_images": res["n_images"],
+0629:                     "n_patients": res["n_patients"],
+0630:                     "mean_diff_dn_minus_rn": round(res["point"], 5),
+0631:                     "median_diff": round(res["median_image"] if w == "image" else res["median_patient"], 5),
+0632:                     "ci90_low_p5": round(res["ci90_low"], 5),
+0633:                     "ci90_high_p95": round(res["ci90_high"], 5),
+0634:                     "ci95": f"[{res['ci95_low']:.5f}, {res['ci95_high']:.5f}]",
+0635:                     "p_tost_delta_0.010": round(p_tost, 5),
+0636:                     "equivalent_within_0.010": equiv,
+0637:                 })
+0638:     tost_df = pd.DataFrame(tost_rows)
+0639:     tost_df.to_csv(audit_dir / "cross_model_tost_equivalence.csv", index=False)
+0640: 
+0641:     sec_rows = []
+0642:     all_paired = pd.concat([paired_dfs[s].assign(seed=s) for s in SEEDS], ignore_index=True)
+0643:     dnz_all = all_paired[(all_paired["is_zero_map_dn"] == 0) & (all_paired["is_zero_map_rn"] == 0)].copy()
+0644:     dnz_all["d_mean"] = dnz_all["mean_delta_f_s42_dn"] - dnz_all["mean_delta_f_s42_rn"]
+0645:     dnz_all["d_blur"] = dnz_all["blur_delta_f_s42_dn"] - dnz_all["blur_delta_f_s42_rn"]
+0646: 
+0647:     all_paired["zero_diff"] = all_paired["is_zero_map_dn"] - all_paired["is_zero_map_rn"]
+0648:     b_only_dn = int(((all_paired["is_zero_map_dn"] == 1) & (all_paired["is_zero_map_rn"] == 0)).sum())
+0649:     c_only_rn = int(((all_paired["is_zero_map_dn"] == 0) & (all_paired["is_zero_map_rn"] == 1)).sum())
+0650:     mcnemar_stat = ((abs(b_only_dn - c_only_rn) - 1.0) ** 2) / max(b_only_dn + c_only_rn, 1)
+0651:     p_h2 = float(chi2.sf(mcnemar_stat, df=1))
+0652:     h2_boot = patient_boot_metric(all_paired, "zero_diff", weighting="image", n_boot=2000, seed=42)
+0653:     sec_rows.append({
+0654:         "hypothesis": "H2",
+0655:         "description": "Zero-map prevalence diff (DenseNet - ResNet, 3-seed pooled)",
+0656:         "estimate": round(h2_boot["point"], 5),
+0657:         "ci95": f"[{h2_boot['ci95_low']:.5f}, {h2_boot['ci95_high']:.5f}]",
+0658:         "test_stat": f"McNemar chi2={mcnemar_stat:.2f} (b={b_only_dn}, c={c_only_rn})",
+0659:         "p_raw": round(p_h2, 6),
+0660:     })
+0661: 
+0662:     h4_img = patient_sex_diff_boot(dnz_all, "d_blur", weighting="image", n_boot=2000, seed=42)
+0663:     h4_pat = patient_sex_diff_boot(dnz_all, "d_blur", weighting="patient", n_boot=2000, seed=42)
+0664:     h4_diff_est = h4_img["D_F"] - h4_pat["D_F"]
+0665:     h4_boot_diff = h4_img["boot_dist"] - h4_pat["boot_dist"]
+0666:     h4_lo, h4_hi = np.percentile(h4_boot_diff, [2.5, 97.5])
+0667:     p_h4 = float(min(1.0, 2.0 * min(np.mean(h4_boot_diff <= 0.0), np.mean(h4_boot_diff >= 0.0))))
+0668:     sec_rows.append({
+0669:         "hypothesis": "H4",
+0670:         "description": "Weighting-unit divergence (D_F_img - D_F_pat on Blur cross-model diff)",
+0671:         "estimate": round(h4_diff_est, 5),
+0672:         "ci95": f"[{h4_lo:.5f}, {h4_hi:.5f}]",
+0673:         "test_stat": f"D_F_img={h4_img['D_F']:.5f} vs D_F_pat={h4_pat['D_F']:.5f}",
+0674:         "p_raw": round(p_h4, 6),
+0675:     })
+0676: 
+0677:     h5a = patient_sex_diff_boot(dnz_all, "d_mean", weighting="image", n_boot=2000, seed=42)
+0678:     sec_rows.append({
+0679:         "hypothesis": "H5a",
+0680:         "description": "Conditional sex parity (Female - Male) on Mean (0.0) cross-model diff",
+0681:         "estimate": round(h5a["D_F"], 5),
+0682:         "ci95": f"[{h5a['ci95_low']:.5f}, {h5a['ci95_high']:.5f}]",
+0683:         "test_stat": f"F={h5a['F_bar_female']:.5f}, M={h5a['F_bar_male']:.5f}",
+0684:         "p_raw": round(h5a["p_value"], 6),
+0685:     })
+0686: 
+0687:     h5b = patient_sex_diff_boot(dnz_all, "d_blur", weighting="image", n_boot=2000, seed=42)
+0688:     sec_rows.append({
+0689:         "hypothesis": "H5b",
+0690:         "description": "Conditional sex parity (Female - Male) on Blur (sigma=10) cross-model diff",
+0691:         "estimate": round(h5b["D_F"], 5),
+0692:         "ci95": f"[{h5b['ci95_low']:.5f}, {h5b['ci95_high']:.5f}]",
+0693:         "test_stat": f"F={h5b['F_bar_female']:.5f}, M={h5b['F_bar_male']:.5f}",
+0694:         "p_raw": round(h5b["p_value"], 6),
+0695:     })
+0696: 
+0697:     adj_p_sec = holm_bonferroni([r["p_raw"] for r in sec_rows])
+0698:     for r, ap in zip(sec_rows, adj_p_sec):
+0699:         r["p_holm_m4"] = round(ap, 6)
+0700:     sec_df = pd.DataFrame(sec_rows)
+0701:     sec_df.to_csv(audit_dir / "secondary_confirmatory_family_m4.csv", index=False)
+0702: 
+0703:     logit_rows = []
+0704:     for arch in ARCHS:
+0705:         for seed in SEEDS:
+0706:             df_l = dfs[(arch, seed)].copy()
+0707:             df_l["sex"] = df_l["sex"].astype(str).str.strip()
+0708:             df_l["is_female"] = (df_l["sex"] == "Female").astype(float)
+0709:             age_col = "age" if "age" in df_l.columns else ("Patient Age" if "Patient Age" in df_l.columns else None)
+0710:             if age_col:
+0711:                 df_l["age_num"] = pd.to_numeric(df_l[age_col], errors="coerce")
+0712:             df_l["log_patient_scans"] = np.log1p(df_l.groupby("patient_id")["image_id"].transform("count").astype(float))
+0713: 
+0714:             for m_name, x_cols in [
+0715:                 ("M1_Unadjusted_Sex", ["is_female"]),
+0716:                 ("M2_Plus_Age_ScanFreq", ["is_female", "log_patient_scans"] + (["age_num"] if age_col else [])),
+0717:                 ("M3_Plus_TrueLabel_NoPred", ["is_female", "log_patient_scans", "label"] + (["age_num"] if age_col else [])),
+0718:             ]:
+0719:                 res = cluster_robust_logit(df_l, "is_zero_map", x_cols)
+0720:                 logit_rows.append({"architecture": arch, "seed": seed, "model": m_name, **res})
+0721:     logit_df = pd.DataFrame(logit_rows)
+0722:     logit_df.to_csv(audit_dir / "zero_map_logistic_regression.csv", index=False)
+0723: 
+0724:     curves = [pd.read_csv(PROJECT_ROOT / f"outputs/phase1/{a}/seed_{s}/faithfulness/deletion_curves_summary.csv") for a in ARCHS for s in SEEDS]
+0725:     curves_df = pd.concat(curves, ignore_index=True)
+0726:     curves_df.to_csv(audit_dir / "deletion_curves_and_ood_shifts.csv", index=False)
+0727: 
+0728:     exp_rows = []
+0729:     for seed in SEEDS + ["POOLED_3SEEDS"]:
+0730:         if seed == "POOLED_3SEEDS":
+0731:             sub = dnz_all.copy()
+0732:         else:
+0733:             m = paired_dfs[seed]
+0734:             sub = m[(m["is_zero_map_dn"] == 0) & (m["is_zero_map_rn"] == 0)].copy()
+0735:             sub["d_mean"] = sub["mean_delta_f_s42_dn"] - sub["mean_delta_f_s42_rn"]
+0736:             sub["d_blur"] = sub["blur_delta_f_s42_dn"] - sub["blur_delta_f_s42_rn"]
+0737:         sub["h3_interaction"] = sub["d_blur"] - sub["d_mean"]
+0738:         r_h3 = patient_boot_metric(sub, "h3_interaction", weighting="image", n_boot=2000, seed=42)
+0739:         exp_rows.append({
+0740:             "family": "Exploratory (H3)",
+0741:             "analysis": f"Arch x Perturbation Interaction (seed={seed})",
+0742:             "n_images": r_h3["n_images"],
+0743:             "n_patients": r_h3["n_patients"],
+0744:             "estimate": round(r_h3["point"], 5),
+0745:             "ci95": f"[{r_h3['ci95_low']:.5f}, {r_h3['ci95_high']:.5f}]",
+0746:         })
+0747: 
+0748:     for seed in SEEDS:
+0749:         m = paired_dfs[seed]
+0750:         for cname, mask, col in [
+0751:             ("DenseNet-Only Non-Zero (Blur)", (m["is_zero_map_dn"] == 0) & (m["is_zero_map_rn"] == 1), "blur_delta_f_s42_dn"),
+0752:             ("ResNet-Only Non-Zero (Blur)", (m["is_zero_map_dn"] == 1) & (m["is_zero_map_rn"] == 0), "blur_delta_f_s42_rn"),
+0753:         ]:
+0754:             sub = m[mask]
+0755:             if len(sub) > 10:
+0756:                 r = patient_boot_metric(sub, col, weighting="image", n_boot=2000, seed=42)
+0757:                 exp_rows.append({
+0758:                     "family": "Exploratory (Cohort)",
+0759:                     "analysis": f"{cname} (seed={seed})",
+0760:                     "n_images": r["n_images"],
+0761:                     "n_patients": r["n_patients"],
+0762:                     "estimate": round(r["point"], 5),
+0763:                     "ci95": f"[{r['ci95_low']:.5f}, {r['ci95_high']:.5f}]",
+0764:                 })
+0765:     exp_df = pd.DataFrame(exp_rows)
+0766:     exp_df.to_csv(audit_dir / "exploratory_subgroups_and_interactions.csv", index=False)
+0767: 
+0768:     summary = {
+0769:         "protocol_id": "expansion_prereg_v1_2026-12-02",
+0770:         "seed_replication_status": rep_status,
+0771:         "decision_rule_outcome": (
+0772:             "Perturbation-baseline sensitivity replicates both within DenseNet-121 and across architectures to ResNet-50."
+0773:             if rep_status["densenet121"] == "Replicated (3/3)" and rep_status["resnet50"] == "Replicated (3/3)"
+0774:             else f"DenseNet-121: {rep_status['densenet121']} | ResNet-50: {rep_status['resnet50']}"
+0775:         ),
+0776:     }
+0777:     (audit_dir / "phase1_confirmatory_audit_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+0778: 
+0779:     print("\n=== DECISION RULE & SEED REPLICATION STATUS ===", flush=True)
+0780:     print(json.dumps(summary, indent=2), flush=True)
+0781:     print("\n=== TABLE 1: COHORT COUNTS BY SEED ===", flush=True)
+0782:     print(cohort_df.to_string(index=False), flush=True)
+0783:     print("\n=== TABLE 2: PRIMARY CONFIRMATORY FAMILY (H0 & H1, m=12, HOLM-BONFERRONI) ===", flush=True)
+0784:     print(prim_df[["hypothesis", "architecture", "seed", "baseline", "delta_f_image_weighted", "ci95_image_weighted", "delta_f_patient_weighted", "clears_0.020_gate", "p_raw", "p_holm_m12"]].to_string(index=False), flush=True)
+0785:     print("\n=== TABLE 3: PAIRED CROSS-MODEL DIFFERENCE & TOST EQUIVALENCE (delta = +/- 0.010) ===", flush=True)
+0786:     print(tost_df.to_string(index=False), flush=True)
+0787:     print("\n=== TABLE 4: SECONDARY CONFIRMATORY FAMILY (H2, H4, H5a, H5b, m=4, HOLM-BONFERRONI) ===", flush=True)
+0788:     print(sec_df.to_string(index=False), flush=True)
+0789:     print("\n=== TABLE 5: NESTED CLUSTER-ROBUST LOGISTIC REGRESSION (ZERO-MAP PREVALENCE) ===", flush=True)
+0790:     print(logit_df.to_string(index=False), flush=True)
+0791:     print("\n=== TABLE 7: EXPLORATORY ANALYSES (H3 & SINGLE-MODEL NON-ZERO COHORTS) ===", flush=True)
+0792:     print(exp_df.to_string(index=False), flush=True)
+0793:     print(f"\n[COMPLETE] All Phase 1 faithfulness outputs and statistical audit tables saved to: {audit_dir.as_posix()}", flush=True)
+0794: 
+0795: 
+0796: def main():
+0797:     t0 = time.time()
+0798:     cam_dev, cam_label, cam_bs, del_dev, del_label, del_bs = select_devices()
+0799:     print(f"Stage A (Grad-CAM) backend: {cam_label}", flush=True)
+0800:     print(f"Stage B (Deletion) backend: {del_label}", flush=True)
+0801:     test_df, imgs_u8 = preload_test_images(PROJECT_ROOT / "data/manifests/test_manifest.csv", image_size=224)
+0802:     stage_a_extract_gradcam(test_df, imgs_u8, cam_dev, cam_bs)
+0803:     stage_b_deletion_faithfulness(imgs_u8, del_dev, del_bs)
+0804:     stage_c_statistical_audit()
+0805:     print(f"\nTotal Phase 1 pipeline runtime: {(time.time() - t0) / 60.0:.2f} min", flush=True)
+0806: 
+0807: 
+0808: if __name__ == "__main__":
+0809:     main()

@@ -1,0 +1,2 @@
+threshold,auroc,auprc,sensitivity,specificity,precision,brier_score,tn,fp,fn,tp,n_images
+0.193939,0.7116,0.3581,0.5813,0.7334,0.3402,0.1424,6963,2531,940,1305,11739

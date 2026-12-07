@@ -1,0 +1,7 @@
+outcome,model,n_images,n_patients,adj_D_F_female,cluster_se,ci_95_low,ci_95_high,p_value
+Mean_Baseline_Delta_F,1_Unadjusted,5065,1083,-0.00175,0.00217,-0.00601,0.0025,0.4192
+Mean_Baseline_Delta_F,2_Plus_Age_ScanFreq,5065,1083,0.00147,0.00158,-0.00163,0.00457,0.3533
+Mean_Baseline_Delta_F,3_Full_Confounder_Adj,5065,1083,0.00141,0.00102,-0.00059,0.00342,0.1677
+Blur_Baseline_Delta_F,1_Unadjusted,5065,1083,-0.00421,0.00419,-0.01242,0.00401,0.3153
+Blur_Baseline_Delta_F,2_Plus_Age_ScanFreq,5065,1083,0.00263,0.00252,-0.0023,0.00757,0.2956
+Blur_Baseline_Delta_F,3_Full_Confounder_Adj,5065,1083,0.00252,0.0015,-0.00042,0.00546,0.0925

@@ -1,0 +1,107 @@
+{
+  "sealed_at_utc": "2026-11-30T08:02:55.241372+00:00",
+  "n_sealed_files": 25,
+  "missing_files": [],
+  "artifacts": {
+    "configs/training.yaml": {
+      "sha256": "9511bdf9a6397a574925953c59032782b1b8d8349d9b6d8b8495a65d55495f3b",
+      "size_bytes": 448
+    },
+    "src/data/dataset.py": {
+      "sha256": "d564a17f9b21af611ba13aa22003b852c4e93ca6733e5ef6bd8121095d194419",
+      "size_bytes": 1477
+    },
+    "src/models/densenet121.py": {
+      "sha256": "1fcef812a71c5a1602708c0229ab27148099269a84234c1b50d5d2193c237339",
+      "size_bytes": 415
+    },
+    "src/training/train.py": {
+      "sha256": "1b02fe156198d7ccc69519151be037af2a273a33b6847f4b5b9efbfebd1a8a8d",
+      "size_bytes": 5139
+    },
+    "src/training/evaluate.py": {
+      "sha256": "63df87d118596d014727d202427bc3a7804b194fa91aedf81c119f5af8cdf097",
+      "size_bytes": 6366
+    },
+    "src/explainability/gradcam.py": {
+      "sha256": "4ffc20e178391c6bc897c2acad8a11a44059b63b96341adbe9e64dbc6b9af48b",
+      "size_bytes": 6505
+    },
+    "src/faithfulness/deletion.py": {
+      "sha256": "0900b9227ae5d3ebce133917100914caa6e2f93ec51c582baddf4d12ff2616e4",
+      "size_bytes": 12569
+    },
+    "src/faithfulness/validate_faithfulness.py": {
+      "sha256": "70f9d7a2dcbf5d719ee5a2af1e1c9f3a1b72d69e460565763ab71e65a56ea0be",
+      "size_bytes": 12062
+    },
+    "src/analysis/bootstrap_analysis.py": {
+      "sha256": "0900b9227ae5d3ebce133917100914caa6e2f93ec51c582baddf4d12ff2616e4",
+      "size_bytes": 12569
+    },
+    "src/analysis/demographic_faithfulness_audit.py": {
+      "sha256": "da7c8d5d2e8c99fb8b505dc8c3317a958d5c3added8e3a838cd438d00301d7f2",
+      "size_bytes": 5023
+    },
+    "src/analysis/robustness_sensitivity_analysis.py": {
+      "sha256": "a9ead17face7df08546be51af6b69d1897ca695e1f544a45aafc581bd1fbaf81",
+      "size_bytes": 8039
+    },
+    "src/analysis/make_publication_figures.py": {
+      "sha256": "142a6f00d679518b7f5ec575bf3c2319a3504916b94c1ca232a5a5630209dfe2",
+      "size_bytes": 4818
+    },
+    "outputs/classification/checkpoints/best_densenet121.pth": {
+      "sha256": "95237bed969d761fda9d26df3d8fde8f72ba0457a66b6c7f3e1a25d1db61450f",
+      "size_bytes": 42551044
+    },
+    "outputs/classification/validation_metrics.csv": {
+      "sha256": "bf931a8035d416bdb6cd4aa13695fc45ebf572639c83ee893efe685d29ba3da4",
+      "size_bytes": 165
+    },
+    "outputs/classification/test_metrics.csv": {
+      "sha256": "89287e2e37a7e698119463b9664456d4ff9674e1f33bdb10af6e0f96225b71bb",
+      "size_bytes": 167
+    },
+    "outputs/explainability/gradcam_audit.json": {
+      "sha256": "377cdfa0f1767b00f282bc096daa82778804d90a3210695d775bee82c1a1095b",
+      "size_bytes": 206
+    },
+    "outputs/faithfulness/deletion_summary.json": {
+      "sha256": "343f8f65398cbcee3287c6f499d6acb97cb34702bd7c8d6d49619e1904b6648a",
+      "size_bytes": 284
+    },
+    "outputs/faithfulness/stage5_validation_report.json": {
+      "sha256": "d4afe2c20e691c1ddd6abe2e5eac682c3e603c4fe22fbae6ce7b49226b2206b0",
+      "size_bytes": 4113
+    },
+    "outputs/analysis/subgroup_classification_metrics.csv": {
+      "sha256": "4ce5148ef7a89588d191c51e212366b81064a1c1983345d8472659872394fa3e",
+      "size_bytes": 771
+    },
+    "outputs/analysis/subgroup_faithfulness_metrics.csv": {
+      "sha256": "74d22f8983901f9fefb81edae72247f9e7769b580e5968660736910b5064a584",
+      "size_bytes": 1975
+    },
+    "outputs/analysis/bootstrap_group_comparisons.csv": {
+      "sha256": "729ff5ff1f75871a42cba5806031c386aeaf29a37696fd69f98908701d0281f3",
+      "size_bytes": 1099
+    },
+    "outputs/analysis/stage7_demographic_faithfulness_audit.csv": {
+      "sha256": "ac9c804c2ee83b8c07c2ac934693ecff1de9b185d6ec8c14d3df57c1d6b83729",
+      "size_bytes": 2254
+    },
+    "outputs/analysis/stage8_confounder_regression.csv": {
+      "sha256": "9b90e0396b43750c024493f866c13bde00613e40b0d692cf3dda45a2d3c6a10f",
+      "size_bytes": 637
+    },
+    "outputs/analysis/stage8_confounder_stratified.csv": {
+      "sha256": "2667dc04753e3c3e86a7af20e0a1aaeb4dec997c21d977c34b68327539f060ca",
+      "size_bytes": 875
+    },
+    "outputs/analysis/stage9_methodological_sensitivity.csv": {
+      "sha256": "6817f8c2fd0a99b9c272b64dfdb15aa42187e2fad8c7215db1feead8f36cd917",
+      "size_bytes": 1119
+    }
+  }
+}

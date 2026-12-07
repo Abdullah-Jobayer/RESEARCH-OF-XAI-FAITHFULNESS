@@ -1,0 +1,15 @@
+{
+  "subtask_id": "1.7",
+  "name": "Phase 0 vs. Phase 1 Seed 42 Zero-Map Reconciliation",
+  "status": "RESERVED_COMPLETE",
+  "requirement_1_status": "OPEN_PENDING_SUBTASK_1_8_POOLED_INFERENCE_AUDIT",
+  "findings": {
+    "phase0_checkpoint_sha256": "95237bed969d761fda9d26df3d8fde8f72ba0457a66b6c7f3e1a25d1db61450f",
+    "phase1_seed42_checkpoint_sha256": "369a01adfbc0a04de8d7f624df4c1f4bbe3b14030a2a1e054658219114af568e",
+    "checkpoints_identical": false,
+    "phase0_ckpt_on_phase0_pipe_zero_maps": "6674 / 11739 (56.85%)",
+    "phase0_ckpt_on_phase1_pipe_zero_maps": "6674 / 11739 (56.85%)",
+    "phase1_s42_ckpt_on_phase1_pipe_zero_maps": "2616 / 11739 (22.29%)",
+    "verdict": "MODEL_DIFFERENCE_ZERO_PIPELINE_DISCREPANCY"
+  }
+}
