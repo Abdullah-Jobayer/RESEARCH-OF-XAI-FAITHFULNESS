@@ -1,0 +1,14 @@
+{
+  "chexpert_run_dir": "results\\round1_seed42\\resnet50\\seed_42",
+  "chexpert_cam_shape": [
+    29031,
+    7,
+    7
+  ],
+  "chexpert_manifest_rows": 29031,
+  "chexpert_matched": 0,
+  "chexpert_rendered": [],
+  "nih_status": "pending_kaggle_download_or_mount",
+  "chexpert_local_files": 0,
+  "nih_manifest_ids_checked": 0
+}
