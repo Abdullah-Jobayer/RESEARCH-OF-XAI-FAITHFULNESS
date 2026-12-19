@@ -1,0 +1,81 @@
+{
+  "source_csv": "outputs/localhost_bundle/phase1/densenet121/seed_100/faithfulness/deletion_scores_all_baselines.csv",
+  "perturbations": {
+    "mean_zero": {
+      "overall": {
+        "n_images": 11333,
+        "n_patients": 2983,
+        "image_weighted_mean": -0.029294183704406115,
+        "patient_weighted_mean": -0.03486958059854574,
+        "diff_img_minus_pat": 0.005575396894139623
+      },
+      "active_zero_map_0": {
+        "n_images": 10354,
+        "n_patients": 2744,
+        "image_weighted_mean": -0.02782748211574573,
+        "patient_weighted_mean": -0.03387622397309367,
+        "diff_img_minus_pat": 0.0060487418573479425
+      },
+      "zero_map_1": {
+        "n_images": 979,
+        "n_patients": 648,
+        "image_weighted_mean": -0.04480616352972751,
+        "patient_weighted_mean": -0.04466273596976089,
+        "diff_img_minus_pat": -0.00014342755996661627
+      },
+      "delta_f_ols_cluster": {
+        "n_images_used": 11333,
+        "n_patients_used": 2983,
+        "coef_is_zero_map": -0.003467717574309555,
+        "se_is_zero_map": 0.0011103790761732757,
+        "p_is_zero_map": 0.0017901571052931782,
+        "coef_prob": 0.08107868331165088,
+        "se_prob": 0.0038260226731311564,
+        "p_prob": 1.1469718265119838e-99
+      },
+      "zero_map_sex_logit_cluster": {
+        "term": "is_female_vs_male",
+        "or": 0.7426083432962268,
+        "p_value": 0.002155555890900718
+      }
+    },
+    "gaussian_blur": {
+      "overall": {
+        "n_images": 11333,
+        "n_patients": 2983,
+        "image_weighted_mean": 0.011926087363535398,
+        "patient_weighted_mean": 0.004542000435373081,
+        "diff_img_minus_pat": 0.007384086928162317
+      },
+      "active_zero_map_0": {
+        "n_images": 10354,
+        "n_patients": 2744,
+        "image_weighted_mean": 0.014123617178334654,
+        "patient_weighted_mean": 0.006429446609613813,
+        "diff_img_minus_pat": 0.007694170568720841
+      },
+      "zero_map_1": {
+        "n_images": 979,
+        "n_patients": 648,
+        "image_weighted_mean": -0.011315203445894116,
+        "patient_weighted_mean": -0.011347358188110633,
+        "diff_img_minus_pat": 3.215474221651693e-05
+      },
+      "delta_f_ols_cluster": {
+        "n_images_used": 11333,
+        "n_patients_used": 2983,
+        "coef_is_zero_map": -0.00817430381330967,
+        "se_is_zero_map": 0.0010018647938257008,
+        "p_is_zero_map": 3.375614278808876e-16,
+        "coef_prob": 0.10115582570838216,
+        "se_prob": 0.004911175059904119,
+        "p_prob": 2.91546721875324e-94
+      },
+      "zero_map_sex_logit_cluster": {
+        "term": "is_female_vs_male",
+        "or": 0.7426083432962268,
+        "p_value": 0.002155555890900718
+      }
+    }
+  }
+}

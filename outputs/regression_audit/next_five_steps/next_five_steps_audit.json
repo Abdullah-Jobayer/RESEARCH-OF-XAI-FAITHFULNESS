@@ -1,0 +1,290 @@
+{
+  "1_nih_or_reconciliation": {
+    "prior_candidate_files": [
+      "outputs\\analysis_mean_zero\\infiltration_prevalence_by_sex.csv",
+      "outputs\\analysis_mean_zero\\stage7_stage9_reconciliation_report.md",
+      "outputs\\analysis_mean_zero\\stage8_confounder_regression.csv",
+      "outputs\\analysis_mean_zero\\zero_map_disparity.csv",
+      "outputs\\analysis_mean_zero\\zero_map_disparity_report.md",
+      "outputs\\analysis_mean_zero\\zero_map_regression_sensitivity.csv",
+      "outputs\\analysis_mean_zero\\zero_map_regression_sensitivity_report.md",
+      "outputs\\classification\\training_history.csv",
+      "outputs\\dataset_audit\\feasibility_report.md",
+      "outputs\\faithfulness\\deletion_scores.csv",
+      "outputs\\faithfulness\\stage5_failure_investigation_report.md",
+      "outputs\\faithfulness\\stage5_validation_report.json",
+      "outputs\\faithfulness\\validation_perturbation_scores.csv",
+      "outputs\\manifests\\STAGE8_SEAL_MANIFEST_v2_restored_0.02.json",
+      "outputs\\post_hoc\\stage5_validation_report_posthoc_0.005.json",
+      "outputs\\chexpert_eval\\densenet121\\seed_100\\deletion_scores.csv",
+      "outputs\\chexpert_eval\\densenet121\\seed_2026\\deletion_scores.csv",
+      "outputs\\chexpert_eval\\densenet121\\seed_42\\deletion_scores.csv",
+      "outputs\\chexpert_eval\\resnet50\\seed_100\\deletion_scores.csv",
+      "outputs\\chexpert_eval\\resnet50\\seed_2026\\deletion_scores.csv",
+      "outputs\\chexpert_eval\\resnet50\\seed_42\\deletion_scores.csv",
+      "outputs\\localhost_bundle\\analysis_mean_zero\\infiltration_prevalence_by_sex.csv",
+      "outputs\\localhost_bundle\\analysis_mean_zero\\stage7_stage9_reconciliation_report.md",
+      "outputs\\localhost_bundle\\analysis_mean_zero\\stage8_confounder_regression.csv",
+      "outputs\\localhost_bundle\\analysis_mean_zero\\zero_map_disparity.csv",
+      "outputs\\localhost_bundle\\analysis_mean_zero\\zero_map_disparity_report.md",
+      "outputs\\localhost_bundle\\analysis_mean_zero\\zero_map_regression_sensitivity.csv",
+      "outputs\\localhost_bundle\\analysis_mean_zero\\zero_map_regression_sensitivity_report.md",
+      "outputs\\localhost_bundle\\classification\\training_history.csv",
+      "outputs\\localhost_bundle\\dataset_audit\\feasibility_report.md",
+      "outputs\\localhost_bundle\\faithfulness\\deletion_scores.csv",
+      "outputs\\localhost_bundle\\faithfulness\\stage5_failure_investigation_report.md",
+      "outputs\\localhost_bundle\\faithfulness\\stage5_validation_report.json",
+      "outputs\\localhost_bundle\\faithfulness\\validation_perturbation_scores.csv",
+      "outputs\\localhost_bundle\\manifests\\STAGE8_SEAL_MANIFEST_v2_restored_0.02.json",
+      "outputs\\localhost_bundle\\post_hoc\\stage5_validation_report_posthoc_0.005.json",
+      "outputs\\localhost_bundle\\chexpert_eval\\densenet121\\seed_100\\deletion_scores.csv",
+      "outputs\\localhost_bundle\\chexpert_eval\\densenet121\\seed_2026\\deletion_scores.csv",
+      "outputs\\localhost_bundle\\chexpert_eval\\densenet121\\seed_42\\deletion_scores.csv",
+      "outputs\\localhost_bundle\\chexpert_eval\\resnet50\\seed_100\\deletion_scores.csv",
+      "outputs\\localhost_bundle\\chexpert_eval\\resnet50\\seed_2026\\deletion_scores.csv",
+      "outputs\\localhost_bundle\\chexpert_eval\\resnet50\\seed_42\\deletion_scores.csv",
+      "outputs\\localhost_bundle\\phase1\\statistical_audit\\cohort_counts_by_seed.csv",
+      "outputs\\localhost_bundle\\phase1\\statistical_audit\\exploratory_subgroups_and_interactions.csv",
+      "outputs\\localhost_bundle\\phase1\\statistical_audit\\phase1_confirmatory_audit_summary.json",
+      "outputs\\localhost_bundle\\phase1\\statistical_audit\\primary_confirmatory_family_m12.csv",
+      "outputs\\localhost_bundle\\phase1\\statistical_audit\\secondary_confirmatory_family_m4.csv",
+      "outputs\\localhost_bundle\\phase1\\statistical_audit\\zero_map_logistic_regression.csv",
+      "outputs\\localhost_bundle\\phase1\\audit_tasks\\task1_parity\\parity_metrics.csv",
+      "outputs\\localhost_bundle\\phase1\\audit_tasks\\task1_parity\\parity_report.md"
+    ],
+    "current_audit_nih_or": {
+      "term": "is_female_vs_male",
+      "or": 0.7426083432962268,
+      "p_value": 0.002155555890900718
+    },
+    "recomputed_nih_seed100_or_specs": {
+      "adjusted_with_prob": {
+        "n_images": 11739,
+        "n_patients": 3081,
+        "or": 0.9200485482011698,
+        "ci95_low": 0.7778075509346023,
+        "ci95_high": 1.0883017656873488,
+        "p_value": 0.33081438960321485
+      },
+      "adjusted_no_prob": {
+        "n_images": 11739,
+        "n_patients": 3081,
+        "or": 0.8374276182176936,
+        "ci95_low": 0.7094620286019911,
+        "ci95_high": 0.9884743474371069,
+        "p_value": 0.035991944301796065
+      },
+      "unadjusted_sex_only": {
+        "n_images": 11739,
+        "n_patients": 3081,
+        "or": 0.9419336346081312,
+        "ci95_low": 0.7730529059522614,
+        "ci95_high": 1.147707957857252,
+        "p_value": 0.5529142478981159
+      }
+    }
+  },
+  "2_nih_decile_interaction": {
+    "base_decile": 0,
+    "n_pooled_rows": 22666,
+    "n_patients": 2983,
+    "interaction_wald_chi2": 624.524931232552,
+    "interaction_df": 9,
+    "interaction_p_value": 1.1381217272669882e-128,
+    "by_decile": [
+      {
+        "decile": 0,
+        "n_images": 1134,
+        "prob_mean": 0.03864377555643739,
+        "zero_map_rate": 0.43738977072310403,
+        "mean_zero_delta_f": -0.030317694181987008,
+        "blur_delta_f": -0.003458467142975099,
+        "diff_blur_minus_mean_zero": 0.026859227039011908
+      },
+      {
+        "decile": 1,
+        "n_images": 1133,
+        "prob_mean": 0.076783976043248,
+        "zero_map_rate": 0.19858781994704325,
+        "mean_zero_delta_f": -0.0383338949758977,
+        "blur_delta_f": -0.00121393189202445,
+        "diff_blur_minus_mean_zero": 0.037119963083873254
+      },
+      {
+        "decile": 2,
+        "n_images": 1133,
+        "prob_mean": 0.10845654660017652,
+        "zero_map_rate": 0.0997352162400706,
+        "mean_zero_delta_f": -0.04058525744177868,
+        "blur_delta_f": -0.0016669245619270934,
+        "diff_blur_minus_mean_zero": 0.03891833287985159
+      },
+      {
+        "decile": 3,
+        "n_images": 1133,
+        "prob_mean": 0.1402350545639894,
+        "zero_map_rate": 0.05207413945278023,
+        "mean_zero_delta_f": -0.04039142906521131,
+        "blur_delta_f": 4.803461317771952e-05,
+        "diff_blur_minus_mean_zero": 0.04043946367838903
+      },
+      {
+        "decile": 4,
+        "n_images": 1134,
+        "prob_mean": 0.1730390099559083,
+        "zero_map_rate": 0.036155202821869487,
+        "mean_zero_delta_f": -0.03988589180183368,
+        "blur_delta_f": 0.004403992160182361,
+        "diff_blur_minus_mean_zero": 0.044289883962016045
+      },
+      {
+        "decile": 5,
+        "n_images": 1133,
+        "prob_mean": 0.20746544123565755,
+        "zero_map_rate": 0.02559576345984113,
+        "mean_zero_delta_f": -0.03897691132716131,
+        "blur_delta_f": 0.003927017355770109,
+        "diff_blur_minus_mean_zero": 0.042903928682931414
+      },
+      {
+        "decile": 6,
+        "n_images": 1133,
+        "prob_mean": 0.251164479435128,
+        "zero_map_rate": 0.01235657546337158,
+        "mean_zero_delta_f": -0.03436207369509147,
+        "blur_delta_f": 0.01152664563714774,
+        "diff_blur_minus_mean_zero": 0.04588871933223921
+      },
+      {
+        "decile": 7,
+        "n_images": 1133,
+        "prob_mean": 0.32272042932038836,
+        "zero_map_rate": 0.00176522506619594,
+        "mean_zero_delta_f": -0.022819291185406806,
+        "blur_delta_f": 0.025089825971244397,
+        "diff_blur_minus_mean_zero": 0.04790911715665121
+      },
+      {
+        "decile": 8,
+        "n_images": 1133,
+        "prob_mean": 0.4246097317740512,
+        "zero_map_rate": 0.0,
+        "mean_zero_delta_f": -0.008766224037359377,
+        "blur_delta_f": 0.03623534375366024,
+        "diff_blur_minus_mean_zero": 0.04500156779101962
+      },
+      {
+        "decile": 9,
+        "n_images": 1134,
+        "prob_mean": 0.5368563185449736,
+        "zero_map_rate": 0.0,
+        "mean_zero_delta_f": 0.0014799207948292795,
+        "blur_delta_f": 0.0443609280403329,
+        "diff_blur_minus_mean_zero": 0.042881007245503616
+      }
+    ]
+  },
+  "3_overlay_readiness": {
+    "ready_to_render_locally": false,
+    "reason": "NIH radiographs unmounted locally; CheXpert CAM array is [200, 7, 7] subset rather than full-test canonical alignment.",
+    "audit_files_found": [
+      {
+        "path": "showcase_package\\figures\\real_overlays_audit\\chexpert_seed42\\overlay_resolution_audit.json",
+        "summary_keys": [
+          "requested_n",
+          "matched_rows",
+          "existing_images",
+          "cam_array_shape",
+          "rows"
+        ]
+      },
+      {
+        "path": "showcase_package\\figures\\real_overlays_audit\\nih_seed42\\overlay_resolution_audit.json",
+        "summary_keys": [
+          "requested_n",
+          "matched_rows",
+          "existing_images",
+          "cam_array_shape",
+          "rows"
+        ]
+      }
+    ]
+  },
+  "4_resnet50_seed2026_anomaly": {
+    "42": {
+      "n": 29031,
+      "zero_map_rate": 0.7195067341807034,
+      "prob_quantiles": {
+        "0.0": 0.003025426296517253,
+        "0.1": 0.015007400885224342,
+        "0.25": 0.02331637777388096,
+        "0.5": 0.04569045081734657,
+        "0.75": 0.07619233801960945,
+        "0.9": 0.11021152138710022,
+        "1.0": 0.4354706108570099
+      },
+      "logit_mean": -3.0940666693414074,
+      "logit_std": 0.8108219695062,
+      "nan_prob_count": 0,
+      "sex_counts": {
+        "Male": 17202,
+        "Female": 11828,
+        "Unknown": 1
+      }
+    },
+    "100": {
+      "n": 29031,
+      "zero_map_rate": 0.7038338327994214,
+      "prob_quantiles": {
+        "0.0": 0.0004982636892236769,
+        "0.1": 0.008724669925868511,
+        "0.25": 0.01733250729739666,
+        "0.5": 0.04560304060578346,
+        "0.75": 0.08793476969003677,
+        "0.9": 0.1337919384241104,
+        "1.0": 0.9363009929656982
+      },
+      "logit_mean": -3.1760542756696353,
+      "logit_std": 1.113769866461859,
+      "nan_prob_count": 0,
+      "sex_counts": {
+        "Male": 17202,
+        "Female": 11828,
+        "Unknown": 1
+      }
+    },
+    "2026": {
+      "n": 29031,
+      "zero_map_rate": 0.006785849609038614,
+      "prob_quantiles": {
+        "0.0": 0.0017841893713921309,
+        "0.1": 0.037803974002599716,
+        "0.25": 0.08334514126181602,
+        "0.5": 0.1685629040002823,
+        "0.75": 0.2739735245704651,
+        "0.9": 0.3663502633571625,
+        "1.0": 0.7978259921073914
+      },
+      "logit_mean": -1.7580596029328892,
+      "logit_std": 1.045503300679956,
+      "nan_prob_count": 0,
+      "sex_counts": {
+        "Male": 17202,
+        "Female": 11828,
+        "Unknown": 1
+      }
+    }
+  },
+  "5_resnet50_seed42_100_hyperparams": {
+    "local_extra_candidate_matches": [],
+    "recent_git_commits": [
+      "182dc57 Add CheXpert Consolidation 6-seed evaluation, TOST analysis, and showcase report",
+      "85fde50 Close Requirement #1: Phase 1 multi-seed audit, Tasks 1-6, Subtasks 1.7-1.8, and sealed reports"
+    ],
+    "external_recovery_needed_if_empty": [
+      "Kaggle kernel output/logs for ResNet-50 CheXpert seeds 42 and 100",
+      "Google Colab / Google Drive checkpoint directories",
+      "GitHub Actions / experiment tracker exports (W&B, MLflow, if any)"
+    ]
+  }
+}

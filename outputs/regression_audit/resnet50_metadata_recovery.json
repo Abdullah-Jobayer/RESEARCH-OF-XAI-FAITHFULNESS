@@ -1,0 +1,171 @@
+{
+  "elapsed_seconds": 325.3,
+  "records": [
+    {
+      "arch": "densenet121",
+      "seed": 42,
+      "requirement2_metadata_exists": true,
+      "recovered_fields": {
+        "epochs": null,
+        "batch_size": null,
+        "optimizer": null,
+        "lr": null,
+        "weight_decay": null,
+        "loss": null,
+        "scheduler": null,
+        "best_epoch": null
+      },
+      "extra_candidate_files": [
+        "outputs\\chexpert_eval\\densenet121\\seed_42\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\chexpert_eval\\densenet121\\seed_42\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\phase1\\densenet121\\seed_42\\run_metadata.json",
+        "outputs\\localhost_bundle\\phase1\\densenet121\\seed_42\\explainability\\gradcam_audit.json",
+        "outputs\\phase1\\densenet121\\seed_42\\run_metadata.json",
+        "outputs\\phase1\\densenet121\\seed_42\\explainability\\gradcam_audit.json",
+        "outputs\\requirement2\\densenet121\\seed_42\\run_metadata.json",
+        "results\\round1_seed42\\densenet121\\seed_42\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041814\\raw_seed_runs\\densenet121\\seed_42\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041925\\raw_seed_runs\\densenet121\\seed_42\\chexpert_replication_summary.json"
+      ],
+      "status": "partial_or_complete"
+    },
+    {
+      "arch": "densenet121",
+      "seed": 100,
+      "requirement2_metadata_exists": true,
+      "recovered_fields": {
+        "epochs": null,
+        "batch_size": null,
+        "optimizer": null,
+        "lr": null,
+        "weight_decay": null,
+        "loss": null,
+        "scheduler": null,
+        "best_epoch": null
+      },
+      "extra_candidate_files": [
+        "outputs\\chexpert_eval\\densenet121\\seed_100\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\chexpert_eval\\densenet121\\seed_100\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\phase1\\densenet121\\seed_100\\run_metadata.json",
+        "outputs\\localhost_bundle\\phase1\\densenet121\\seed_100\\explainability\\gradcam_audit.json",
+        "outputs\\phase1\\densenet121\\seed_100\\run_metadata.json",
+        "outputs\\phase1\\densenet121\\seed_100\\explainability\\gradcam_audit.json",
+        "outputs\\requirement2\\densenet121\\seed_100\\run_metadata.json",
+        "results\\round2a_seed100\\densenet121\\seed_100\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041814\\raw_seed_runs\\densenet121\\seed_100\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041925\\raw_seed_runs\\densenet121\\seed_100\\chexpert_replication_summary.json"
+      ],
+      "status": "partial_or_complete"
+    },
+    {
+      "arch": "densenet121",
+      "seed": 2026,
+      "requirement2_metadata_exists": true,
+      "recovered_fields": {
+        "epochs": null,
+        "batch_size": null,
+        "optimizer": null,
+        "lr": null,
+        "weight_decay": null,
+        "loss": null,
+        "scheduler": null,
+        "best_epoch": null
+      },
+      "extra_candidate_files": [
+        "outputs\\chexpert_eval\\densenet121\\seed_2026\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\chexpert_eval\\densenet121\\seed_2026\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\phase1\\densenet121\\seed_2026\\run_metadata.json",
+        "outputs\\localhost_bundle\\phase1\\densenet121\\seed_2026\\explainability\\gradcam_audit.json",
+        "outputs\\phase1\\densenet121\\seed_2026\\run_metadata.json",
+        "outputs\\phase1\\densenet121\\seed_2026\\explainability\\gradcam_audit.json",
+        "outputs\\requirement2\\densenet121\\seed_2026\\run_metadata.json",
+        "results\\round2b_seed2026\\densenet121\\seed_2026\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041814\\raw_seed_runs\\densenet121\\seed_2026\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041925\\raw_seed_runs\\densenet121\\seed_2026\\chexpert_replication_summary.json"
+      ],
+      "status": "partial_or_complete"
+    },
+    {
+      "arch": "resnet50",
+      "seed": 42,
+      "requirement2_metadata_exists": false,
+      "recovered_fields": {
+        "epochs": null,
+        "batch_size": null,
+        "optimizer": null,
+        "lr": null,
+        "weight_decay": null,
+        "loss": null,
+        "scheduler": null,
+        "best_epoch": null
+      },
+      "extra_candidate_files": [
+        "outputs\\chexpert_eval\\resnet50\\seed_42\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\chexpert_eval\\resnet50\\seed_42\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\phase1\\resnet50\\seed_42\\run_metadata.json",
+        "outputs\\localhost_bundle\\phase1\\resnet50\\seed_42\\explainability\\gradcam_audit.json",
+        "outputs\\phase1\\resnet50\\seed_42\\run_metadata.json",
+        "outputs\\phase1\\resnet50\\seed_42\\explainability\\gradcam_audit.json",
+        "results\\round1_seed42\\resnet50\\seed_42\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041814\\raw_seed_runs\\resnet50\\seed_42\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041925\\raw_seed_runs\\resnet50\\seed_42\\chexpert_replication_summary.json"
+      ],
+      "status": "missing_local_metadata"
+    },
+    {
+      "arch": "resnet50",
+      "seed": 100,
+      "requirement2_metadata_exists": false,
+      "recovered_fields": {
+        "epochs": null,
+        "batch_size": null,
+        "optimizer": null,
+        "lr": null,
+        "weight_decay": null,
+        "loss": null,
+        "scheduler": null,
+        "best_epoch": null
+      },
+      "extra_candidate_files": [
+        "outputs\\chexpert_eval\\resnet50\\seed_100\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\chexpert_eval\\resnet50\\seed_100\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\phase1\\resnet50\\seed_100\\run_metadata.json",
+        "outputs\\localhost_bundle\\phase1\\resnet50\\seed_100\\explainability\\gradcam_audit.json",
+        "outputs\\phase1\\resnet50\\seed_100\\run_metadata.json",
+        "outputs\\phase1\\resnet50\\seed_100\\explainability\\gradcam_audit.json",
+        "results\\round2a_seed100\\resnet50\\seed_100\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041814\\raw_seed_runs\\resnet50\\seed_100\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041925\\raw_seed_runs\\resnet50\\seed_100\\chexpert_replication_summary.json"
+      ],
+      "status": "missing_local_metadata"
+    },
+    {
+      "arch": "resnet50",
+      "seed": 2026,
+      "requirement2_metadata_exists": true,
+      "recovered_fields": {
+        "epochs": 5,
+        "batch_size": 64,
+        "optimizer": null,
+        "lr": null,
+        "weight_decay": null,
+        "loss": null,
+        "scheduler": null,
+        "best_epoch": null
+      },
+      "extra_candidate_files": [
+        "outputs\\chexpert_eval\\resnet50\\seed_2026\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\chexpert_eval\\resnet50\\seed_2026\\chexpert_replication_summary.json",
+        "outputs\\localhost_bundle\\phase1\\resnet50\\seed_2026\\run_metadata.json",
+        "outputs\\localhost_bundle\\phase1\\resnet50\\seed_2026\\explainability\\gradcam_audit.json",
+        "outputs\\phase1\\resnet50\\seed_2026\\run_metadata.json",
+        "outputs\\phase1\\resnet50\\seed_2026\\explainability\\gradcam_audit.json",
+        "outputs\\requirement2\\resnet50\\seed_2026\\run_metadata.json",
+        "results\\round2b_seed2026\\resnet50\\seed_2026\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041814\\raw_seed_runs\\resnet50\\seed_2026\\chexpert_replication_summary.json",
+        "showcase_archive\\chexpert_showcase_20261213_041925\\raw_seed_runs\\resnet50\\seed_2026\\chexpert_replication_summary.json"
+      ],
+      "status": "partial_or_complete"
+    }
+  ]
+}
