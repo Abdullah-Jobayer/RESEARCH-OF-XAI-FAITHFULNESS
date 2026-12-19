@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overlay &amp; Replication Review Gallery</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }
+  h1, h2 { margin: 0 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; overflow: hidden; }
+  .card img { width: 100%; display: block; background: #020617; }
+  .meta { padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+  .name { font-weight: 600; word-break: break-all; margin-bottom: 6px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+  .ok { background: #14532d; color: #86efac; }
+  .warn { background: #713f12; color: #fde047; }
+  .chex-box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 28px; }
+  .chex-box img { max-width: 960px; width: 100%; border-radius: 6px; display: block; }
+  pre { background: #020617; border: 1px solid #334155; border-radius: 8px; padding: 12px; overflow: auto; }
+  .table-wrap { overflow: auto; margin-bottom: 28px; }
+  table.tbl { border-collapse: collapse; width: 100%; font-size: 12px; background: #1e293b; }
+  table.tbl th, table.tbl td { border: 1px solid #334155; padding: 6px 8px; text-align: left; }
+</style>
+</head>
+<body>
+  <h1>NIH ChestX-ray14 Overlays (seed=42, DenseNet-121)</h1>
+  <div class="grid">
+      <div class="card">
+        <a href="nih_seed42/overlay.png_00002666_005.png" target="_blank">
+          <img src="nih_seed42/overlay.png_00002666_005.png" alt="overlay.png_00002666_005.png">
+        </a>
+        <div class="meta">
+          <div class="name">overlay.png_00002666_005.png</div>
+          <div class="badge ok">INTERIOR</div>
+          <div>active_frac: <b>0.037</b></div>
+          <div>border_energy_share: <b>0.000</b></div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <a href="nih_seed42/overlay_00004305_000.png" target="_blank">
+          <img src="nih_seed42/overlay_00004305_000.png" alt="overlay_00004305_000.png">
+        </a>
+        <div class="meta">
+          <div class="name">overlay_00004305_000.png</div>
+          <div class="badge warn">ZERO-MAP</div>
+          <div>active_frac: <b>0.000</b></div>
+          <div>border_energy_share: <b>0.000</b></div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <a href="nih_seed42/overlay_00005579_002.png" target="_blank">
+          <img src="nih_seed42/overlay_00005579_002.png" alt="overlay_00005579_002.png">
+        </a>
+        <div class="meta">
+          <div class="name">overlay_00005579_002.png</div>
+          <div class="badge ok">INTERIOR</div>
+          <div>active_frac: <b>0.045</b></div>
+          <div>border_energy_share: <b>0.000</b></div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <a href="nih_seed42/overlay_00008362_024.png" target="_blank">
+          <img src="nih_seed42/overlay_00008362_024.png" alt="overlay_00008362_024.png">
+        </a>
+        <div class="meta">
+          <div class="name">overlay_00008362_024.png</div>
+          <div class="badge ok">INTERIOR</div>
+          <div>active_frac: <b>0.069</b></div>
+          <div>border_energy_share: <b>0.010</b></div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <a href="nih_seed42/overlay_00012049_000.png" target="_blank">
+          <img src="nih_seed42/overlay_00012049_000.png" alt="overlay_00012049_000.png">
+        </a>
+        <div class="meta">
+          <div class="name">overlay_00012049_000.png</div>
+          <div class="badge ok">INTERIOR</div>
+          <div>active_frac: <b>0.005</b></div>
+          <div>border_energy_share: <b>0.000</b></div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <a href="nih_seed42/overlay_00012622_014.png" target="_blank">
+          <img src="nih_seed42/overlay_00012622_014.png" alt="overlay_00012622_014.png">
+        </a>
+        <div class="meta">
+          <div class="name">overlay_00012622_014.png</div>
+          <div class="badge warn">BORDER-HEAVY</div>
+          <div>active_frac: <b>0.007</b></div>
+          <div>border_energy_share: <b>0.182</b></div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <a href="nih_seed42/overlay_00024946_000.png" target="_blank">
+          <img src="nih_seed42/overlay_00024946_000.png" alt="overlay_00024946_000.png">
+        </a>
+        <div class="meta">
+          <div class="name">overlay_00024946_000.png</div>
+          <div class="badge warn">BORDER-HEAVY</div>
+          <div>active_frac: <b>0.011</b></div>
+          <div>border_energy_share: <b>0.303</b></div>
+        </div>
+      </div>
+    
+      <div class="card">
+        <a href="nih_seed42/overlay_00025141_001.png" target="_blank">
+          <img src="nih_seed42/overlay_00025141_001.png" alt="overlay_00025141_001.png">
+        </a>
+        <div class="meta">
+          <div class="name">overlay_00025141_001.png</div>
+          <div class="badge warn">BORDER-HEAVY</div>
+          <div>active_frac: <b>0.022</b></div>
+          <div>border_energy_share: <b>0.392</b></div>
+        </div>
+      </div>
+    </div>
+
+  <h2>CheXpert External Replication (CAM-Only Disclosure)</h2>
+  <div class="chex-box">
+    <img src="chexpert_cam_only.png" alt="CheXpert CAM-only">
+    <p>CAM-only heatmaps (no radiograph overlay). Radiograph overlay figures are deferred pending local image access; canonical (29031, 7, 7) CAM arrays and deletion_scores.csv manifests are retained as supplementary artifacts.</p>
+  </div>
+
+  <h2>overlay_report.json</h2>
+  <pre>{
+  &quot;requested&quot;: 8,
+  &quot;found&quot;: 8,
+  &quot;missing&quot;: []
+}</pre>
+
+  <h2>6-Seed Summary</h2><div class="table-wrap"><table border="1" class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>arch</th>
+      <th>seed</th>
+      <th>status</th>
+      <th>folder</th>
+      <th>n_test</th>
+      <th>n_nonzero_cam</th>
+      <th>zero_map_rate</th>
+      <th>threshold_used</th>
+      <th>auroc</th>
+      <th>brier</th>
+      <th>delta_f_mean_zero</th>
+      <th>delta_f_gaussian_blur</th>
+      <th>has_cam_npy</th>
+      <th>json_file</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>densenet121</td>
+      <td>42</td>
+      <td>OK</td>
+      <td>results\round1_seed42\densenet121\seed_42</td>
+      <td>29031</td>
+      <td>6858</td>
+      <td>0.7638</td>
+      <td>0.07090</td>
+      <td>0.7738</td>
+      <td>0.0587</td>
+      <td>0.0480</td>
+      <td>0.0221</td>
+      <td>True</td>
+      <td>chexpert_replication_summary.json</td>
+    </tr>
+    <tr>
+      <td>densenet121</td>
+      <td>100</td>
+      <td>OK</td>
+      <td>results\round2a_seed100\densenet121\seed_100</td>
+      <td>29031</td>
+      <td>5468</td>
+      <td>0.8116</td>
+      <td>0.05750</td>
+      <td>0.7715</td>
+      <td>0.0592</td>
+      <td>-0.0134</td>
+      <td>0.0039</td>
+      <td>True</td>
+      <td>chexpert_replication_summary.json</td>
+    </tr>
+    <tr>
+      <td>densenet121</td>
+      <td>2026</td>
+      <td>OK</td>
+      <td>results\round2b_seed2026\densenet121\seed_2026</td>
+      <td>29031</td>
+      <td>6628</td>
+      <td>0.7717</td>
+      <td>0.04846</td>
+      <td>0.7727</td>
+      <td>0.0590</td>
+      <td>0.0107</td>
+      <td>0.0091</td>
+      <td>True</td>
+      <td>chexpert_replication_summary.json</td>
+    </tr>
+    <tr>
+      <td>resnet50</td>
+      <td>42</td>
+      <td>OK</td>
+      <td>results\round1_seed42\resnet50\seed_42</td>
+      <td>29031</td>
+      <td>8143</td>
+      <td>0.7195</td>
+      <td>0.05914</td>
+      <td>0.7489</td>
+      <td>0.0612</td>
+      <td>-0.0041</td>
+      <td>0.0011</td>
+      <td>True</td>
+      <td>chexpert_replication_summary.json</td>
+    </tr>
+    <tr>
+      <td>resnet50</td>
+      <td>100</td>
+      <td>OK</td>
+      <td>results\round2a_seed100\resnet50\seed_100</td>
+      <td>29031</td>
+      <td>8598</td>
+      <td>0.7038</td>
+      <td>0.06274</td>
+      <td>0.7751</td>
+      <td>0.0592</td>
+      <td>0.0049</td>
+      <td>0.0049</td>
+      <td>True</td>
+      <td>chexpert_replication_summary.json</td>
+    </tr>
+    <tr>
+      <td>resnet50</td>
+      <td>2026</td>
+      <td>OK</td>
+      <td>results\round2b_seed2026\resnet50\seed_2026</td>
+      <td>29031</td>
+      <td>28834</td>
+      <td>0.0068</td>
+      <td>0.20152</td>
+      <td>0.7340</td>
+      <td>0.0804</td>
+      <td>0.0670</td>
+      <td>0.0275</td>
+      <td>True</td>
+      <td>chexpert_replication_summary.json</td>
+    </tr>
+  </tbody>
+</table></div>
+</body>
+</html>
