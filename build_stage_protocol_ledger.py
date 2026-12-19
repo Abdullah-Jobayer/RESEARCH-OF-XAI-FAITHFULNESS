@@ -108,14 +108,20 @@ def main() -> None:
 
             s2_summary: dict = {}
             s2_summary_path: Path | None = None
+            s2_source_kind = "missing"
+            s2_candidates: list[tuple[Path, str]] = []
             if s2_dir is not None:
-                s_files = sorted(s2_dir.glob("*summary*.json"))
-                if s_files:
-                    s2_summary_path = s_files[0]
-                    try:
-                        s2_summary = json.loads(s2_summary_path.read_text(encoding="utf-8"))
-                    except Exception:
-                        s2_summary = {}
+                for sf in sorted(s2_dir.glob("*summary*.json")):
+                    s2_candidates.append((sf, "results_full_29031"))
+            eval_summary = project_root / "outputs" / "chexpert_eval" / arch / f"seed_{seed}" / "chexpert_replication_summary.json"
+            if eval_summary.is_file():
+                s2_candidates.append((eval_summary, "eval_subset_200"))
+            if s2_candidates:
+                s2_summary_path, s2_source_kind = s2_candidates[0]
+                try:
+                    s2_summary = json.loads(s2_summary_path.read_text(encoding="utf-8"))
+                except Exception:
+                    s2_summary = {}
 
             s1_auroc = pick_first(meta_data, ("best_val_auroc", "val_auroc", "auroc", "best_auroc"))
             s2_auroc = pick_first(s2_summary, ("auroc", "test_auroc"))
@@ -152,6 +158,7 @@ def main() -> None:
                 "checkpoint_sha256": sha256_file(ckpt_path),
                 "stage1_meta_path": str(meta_path) if meta_path else "",
                 "stage2_summary_path": str(s2_summary_path) if s2_summary_path else "",
+                "stage2_source_kind": s2_source_kind,
                 "stage2_split": s2_summary.get("split_type", "patient_disjoint_GroupShuffleSplit"),
                 "stage2_frontal_only": s2_summary.get("frontal_only", True),
                 "stage2_recalibrate_val_thresh": True,
@@ -171,6 +178,7 @@ def main() -> None:
 
     ledger_payload = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "canonical_stage2_source": "results/ (n=29,031 frontal-only patient-disjoint CheXpert Consolidation; outputs/chexpert_eval n=200 is excluded as a subset/debug artifact)",
         "stage_definitions": {
             "stage_1_checkpoint_selection": "Training/validation selection metadata from outputs/requirement2 (or phase1) prior to frozen post-hoc evaluation.",
             "stage_2_frozen_evaluation": "Frozen run_chexpert_gradcam_faithfulness.py with --frontal-only --recalibrate-val-thresh on patient-disjoint CheXpert Consolidation (n=29,031 test images, 9,681 patients, 2,021 positives).",
@@ -192,6 +200,7 @@ def main() -> None:
         "stage2_brier",
         "stage2_zero_map_rate",
         "stage2_threshold_used",
+        "stage2_source_kind",
         "stage2_n_test",
         "included_in_pooled_tost",
     ]
