@@ -1,6 +1,6 @@
 # CheXpert Two-Stage AUROC & Protocol Ledger
 
-- Generated: `2026-12-19T11:37:54`
+- Generated: `2026-12-19T11:44:52`
 - **Stage 1**: Checkpoint selection / validation metadata (`outputs/requirement2` or `phase1`).
 - **Stage 2**: Frozen frontal-only patient-disjoint evaluation (`run_chexpert_gradcam_faithfulness.py`, `--recalibrate-val-thresh`, `n = 29,031`).
 

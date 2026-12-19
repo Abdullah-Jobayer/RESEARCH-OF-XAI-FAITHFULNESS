@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T11:37:54",
+  "generated_at": "2026-12-19T11:44:52",
   "stage_definitions": {
     "stage_1_checkpoint_selection": "Training/validation selection metadata from outputs/requirement2 (or phase1) prior to frozen post-hoc evaluation.",
     "stage_2_frozen_evaluation": "Frozen run_chexpert_gradcam_faithfulness.py with --frontal-only --recalibrate-val-thresh on patient-disjoint CheXpert Consolidation (n=29,031 test images, 9,681 patients, 2,021 positives)."
