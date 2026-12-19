@@ -35,15 +35,18 @@ def find_seed_result_dir(results_root: Path, arch: str, seed: int) -> Path | Non
     return max(candidates, key=lambda p: p.stat().st_mtime) if candidates else None
 
 
-def find_stage1_meta_and_ckpt(project_root: Path, arch: str, seed: int) -> tuple[Path | None, Path | None, dict]:
+def find_stage1_meta_and_ckpt(project_root: Path, arch: str, seed: int) -> tuple[Path | None, Path | None, dict, str]:
     search_roots = [
-        project_root / "outputs" / "requirement2",
-        project_root / "outputs" / "phase1",
-        project_root / "results",
+        (project_root / "outputs" / "localhost_bundle" / "requirement2", "requirement2"),
+        (project_root / "outputs" / "requirement2", "requirement2"),
+        (project_root / "outputs" / "localhost_bundle" / "phase1", "phase1_fallback"),
+        (project_root / "outputs" / "phase1", "phase1_fallback"),
+        (project_root / "results", "results_fallback"),
     ]
     meta_path: Path | None = None
     ckpt_path: Path | None = None
-    for base in search_roots:
+    stage1_source = "missing"
+    for base, source_tag in search_roots:
         seed_dir = base / arch / f"seed_{seed}"
         if not seed_dir.is_dir():
             continue
@@ -51,6 +54,7 @@ def find_stage1_meta_and_ckpt(project_root: Path, arch: str, seed: int) -> tuple
             for cand in [seed_dir / "run_metadata.json", *sorted(seed_dir.glob("*metadata*.json"))]:
                 if cand.is_file():
                     meta_path = cand
+                    stage1_source = source_tag
                     break
         if ckpt_path is None:
             ckpt_dir = seed_dir / "checkpoints"
@@ -71,7 +75,7 @@ def find_stage1_meta_and_ckpt(project_root: Path, arch: str, seed: int) -> tuple
                 meta_data = parsed
         except Exception:
             meta_data = {}
-    return meta_path, ckpt_path, meta_data
+    return meta_path, ckpt_path, meta_data, stage1_source
 
 
 def pick_first(d: dict, keys: tuple[str, ...]):
@@ -98,7 +102,8 @@ def main() -> None:
 
     for arch in ARCHITECTURES:
         for seed in SEEDS:
-            meta_path, ckpt_path, meta_data = find_stage1_meta_and_ckpt(project_root, arch, seed)
+            meta_path, ckpt_path, meta_data, stage1_source = find_stage1_meta_and_ckpt(project_root, arch, seed)
+            stage1_is_chexpert_matched = stage1_source == "requirement2"
             s2_dir = find_seed_result_dir(results_root, arch, seed)
 
             s2_summary: dict = {}
@@ -126,7 +131,7 @@ def main() -> None:
             )
 
             try:
-                if not np.isnan(float(s1_auroc)) and not np.isnan(float(s2_auroc)):
+                if stage1_is_chexpert_matched and not np.isnan(float(s1_auroc)) and not np.isnan(float(s2_auroc)):
                     diff = abs(float(s1_auroc) - float(s2_auroc))
                     if diff > 1e-4:
                         discrepancies.append(
@@ -140,6 +145,8 @@ def main() -> None:
                 "seed": seed,
                 "stage1_split": meta_data.get("split_type", meta_data.get("split", "checkpoint_val_or_missing")),
                 "stage1_uncertainty_policy": meta_data.get("uncertainty_policy", "U-Absent (per project config)"),
+                "stage1_source": stage1_source,
+                "stage1_is_chexpert_matched": stage1_is_chexpert_matched,
                 "stage1_val_auroc": s1_auroc,
                 "checkpoint_path": str(ckpt_path) if ckpt_path else "",
                 "checkpoint_sha256": sha256_file(ckpt_path),
@@ -178,6 +185,8 @@ def main() -> None:
     table_cols = [
         "arch",
         "seed",
+        "stage1_source",
+        "stage1_is_chexpert_matched",
         "stage1_val_auroc",
         "stage2_auroc",
         "stage2_brier",
