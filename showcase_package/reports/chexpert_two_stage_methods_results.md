@@ -1,0 +1,10 @@
+# CheXpert Two-Stage Methods & Results (Audit-Aligned)
+
+## Methods (Two-Stage Protocol)
+- **Stage 1 — Checkpoint Selection & Training Validation:** Models (`densenet121`, `resnet50`; seeds `42`, `100`, `2026`) were selected using their recorded validation checkpoints (`run_metadata.json` / SHA-256 checksums logged in `showcase_package/audit_trail/chexpert_stage_protocols.json`).
+- **Stage 2 — Frozen Evaluation & Faithfulness Audit:** Each checkpoint was evaluated once under a frozen frontal-only, patient-disjoint CheXpert Consolidation protocol (`--frontal-only --recalibrate-val-thresh`, `n = 29,031` test images across `9,681` patients, `2,021` positives). Faithfulness gain is defined as `random_del_auc - gradcam_del_auc` (and `*_blur` for Gaussian blur), and TOST equivalence (`DenseNet-121 - ResNet-50`) is tested on the double-non-zero cohort (`n = 7,135` across valid seeds `42` and `100`).
+
+## Results (Scoped to Prevent AUROC Misreading)
+- **Stage 2 Discrimination & Stability:** On patient-disjoint frontal CheXpert Consolidation, DenseNet-121 achieved `AUROC = 0.7727 ± 0.0012`, `Brier = 0.0590 ± 0.0003`, and `zero-map rate = 78.2% ± 2.6%` across all three seeds. Classification stability parallels NIH Infiltration (`AUROC = 0.7154 ± 0.0021`), whereas zero-map-rate stability is substantially tighter on CheXpert than on NIH (`11.8%–56.9%`).
+- **Excluded Outlier:** `resnet50` `seed=2026` (`AUROC = 0.7340`, `Brier = 0.0804`, `zero-map rate = 0.0068`, recalibrated threshold `0.20152`) is retained in the Stage 2 table with an explicit flag and excluded from pooled paired TOST.
+- **Partial TOST Replication (`n = 7,135`, Seeds `42` & `100`):** Gaussian-blur `faithfulness_gain_blur` passes `±0.010` (`+0.00477`, 90% CI `[+0.00386, +0.00569]`, `p = 3.85e-21`); mean-zero `faithfulness_gain` does not pass `±0.010` (`+0.01505`, 90% CI `[+0.01397, +0.01612]`) and passes `±0.020` (`p = 2.10e-14`). Seed-level direction reversal reproduces (`+0.04697` on seed `42` vs. `-0.01887` on seed `100`).
