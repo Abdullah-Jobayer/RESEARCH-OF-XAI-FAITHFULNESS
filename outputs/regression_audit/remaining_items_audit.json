@@ -1,0 +1,194 @@
+{
+  "resnet50_seed2026_forensics": {
+    "42": {
+      "dir": "results/round1_seed42/resnet50/seed_42",
+      "files": [
+        "chexpert_replication_summary.json",
+        "deletion_scores.csv",
+        "test_gradcam_7x7.npy"
+      ],
+      "columns": [
+        "image_id",
+        "patient_id",
+        "sex",
+        "age",
+        "label",
+        "prob",
+        "pred",
+        "is_zero_map",
+        "gradcam_del_auc",
+        "random_del_auc",
+        "faithfulness_gain",
+        "gradcam_drop_30",
+        "gradcam_del_auc_blur",
+        "random_del_auc_blur",
+        "faithfulness_gain_blur",
+        "gradcam_drop_30_blur"
+      ],
+      "n_rows": 29031,
+      "prob_mean": 0.05641850741037619,
+      "label_mean": 0.0696152388825738,
+      "brier": 0.061211372441930194,
+      "ece_10bin": 0.013196731472197607,
+      "corr_prob_label": 0.2538568883454089,
+      "zero_map_rate": 0.7195067341807034,
+      "prob_mean_zero_map_1": 0.043372133594513786,
+      "prob_mean_zero_map_0": 0.08988438684863408,
+      "cam_shape": [
+        29031,
+        7,
+        7
+      ],
+      "cam_sample_max": 1.0,
+      "cam_sample_zero_frac": 0.9843979591836735
+    },
+    "100": {
+      "dir": "results/round2a_seed100/resnet50/seed_100",
+      "files": [
+        "chexpert_replication_summary.json",
+        "deletion_scores.csv",
+        "test_gradcam_7x7.npy"
+      ],
+      "columns": [
+        "image_id",
+        "patient_id",
+        "sex",
+        "age",
+        "label",
+        "prob",
+        "pred",
+        "is_zero_map",
+        "gradcam_del_auc",
+        "random_del_auc",
+        "faithfulness_gain",
+        "gradcam_drop_30",
+        "gradcam_del_auc_blur",
+        "random_del_auc_blur",
+        "faithfulness_gain_blur",
+        "gradcam_drop_30_blur"
+      ],
+      "n_rows": 29031,
+      "prob_mean": 0.06306051259530426,
+      "label_mean": 0.0696152388825738,
+      "brier": 0.05918589623858558,
+      "ece_10bin": 0.006715663201346701,
+      "corr_prob_label": 0.29719643203182877,
+      "zero_map_rate": 0.7038338327994214,
+      "prob_mean_zero_map_1": 0.043298277239371866,
+      "prob_mean_zero_map_0": 0.11002512704375353,
+      "cam_shape": [
+        29031,
+        7,
+        7
+      ],
+      "cam_sample_max": 1.0,
+      "cam_sample_zero_frac": 0.9814897959183674
+    },
+    "2026": {
+      "dir": "results/round2b_seed2026/resnet50/seed_2026",
+      "files": [
+        "chexpert_replication_summary.json",
+        "deletion_scores.csv",
+        "test_gradcam_7x7.npy"
+      ],
+      "columns": [
+        "image_id",
+        "patient_id",
+        "sex",
+        "age",
+        "label",
+        "prob",
+        "pred",
+        "is_zero_map",
+        "gradcam_del_auc",
+        "random_del_auc",
+        "faithfulness_gain",
+        "gradcam_drop_30",
+        "gradcam_del_auc_blur",
+        "random_del_auc_blur",
+        "faithfulness_gain_blur",
+        "gradcam_drop_30_blur"
+      ],
+      "n_rows": 29031,
+      "prob_mean": 0.1878748462023969,
+      "label_mean": 0.0696152388825738,
+      "brier": 0.08035982635934782,
+      "ece_10bin": 0.1182994030812508,
+      "corr_prob_label": 0.22121601509560845,
+      "zero_map_rate": 0.006785849609038614,
+      "prob_mean_zero_map_1": 0.05384258610234232,
+      "prob_mean_zero_map_0": 0.1887905830144837,
+      "cam_shape": [
+        29031,
+        7,
+        7
+      ],
+      "cam_sample_max": 1.0,
+      "cam_sample_zero_frac": 0.8045204081632653
+    }
+  },
+  "overlay_preflight": {
+    "image_root": null,
+    "runs": [
+      {
+        "seed": 42,
+        "cam_exists": true,
+        "cam_shape": [
+          29031,
+          7,
+          7
+        ],
+        "csv_rows": 29031,
+        "row_count_aligned": true,
+        "image_root_mounted": false,
+        "ready_to_render": false
+      },
+      {
+        "seed": 100,
+        "cam_exists": true,
+        "cam_shape": [
+          29031,
+          7,
+          7
+        ],
+        "csv_rows": 29031,
+        "row_count_aligned": true,
+        "image_root_mounted": false,
+        "ready_to_render": false
+      },
+      {
+        "seed": 2026,
+        "cam_exists": true,
+        "cam_shape": [
+          29031,
+          7,
+          7
+        ],
+        "csv_rows": 29031,
+        "row_count_aligned": true,
+        "image_root_mounted": false,
+        "ready_to_render": false
+      }
+    ],
+    "note": "Pass --image-root <mounted_radiograph_dir> once radiographs are mounted; verify exact image_id order before saving manuscript figures."
+  },
+  "external_hyperparam_check": {
+    "local_config_or_tracker_hits": [
+      "outputs\\localhost_bundle\\manifest.json",
+      "outputs\\phase1\\PHASE1_SEAL_MANIFEST.json",
+      "outputs\\regression_audit\\resnet50_metadata_recovery.json",
+      "outputs\\localhost_bundle\\phase1\\PHASE1_SEAL_MANIFEST.json",
+      "outputs\\localhost_bundle\\phase1\\resnet50\\seed_100\\run_metadata.json",
+      "outputs\\localhost_bundle\\phase1\\resnet50\\seed_2026\\run_metadata.json",
+      "outputs\\localhost_bundle\\phase1\\resnet50\\seed_42\\run_metadata.json",
+      "outputs\\phase1\\resnet50\\seed_100\\run_metadata.json",
+      "outputs\\phase1\\resnet50\\seed_2026\\run_metadata.json",
+      "outputs\\phase1\\resnet50\\seed_42\\run_metadata.json",
+      "showcase_archive\\chexpert_showcase_20261213_041814\\manifest.json",
+      "showcase_archive\\chexpert_showcase_20261213_041925\\manifest.json",
+      "showcase_package\\audit_trail\\PHASE1_SEAL_MANIFEST.json"
+    ],
+    "recent_results_metadata_git_log": "",
+    "conclusion": "If no external Kaggle/Colab/Drive logs exist, keep seeds 42 and 100 hyperparameters documented as unrecoverable."
+  }
+}
